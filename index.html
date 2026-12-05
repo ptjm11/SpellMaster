@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="SpellMaster 16">
-<title>SpellMaster 16</title>
+<meta name="apple-mobile-web-app-title" content="SpellMaster 17">
+<title>SpellMaster 17</title>
 <style>
   :root {
     --bg: #ffffff;
@@ -182,7 +182,6 @@
     padding: 18px 20px;
   }
 
-  /* Persistent Two-Column Split */
   .split-layout {
     display: grid;
     grid-template-columns: 360px 1fr;
@@ -196,7 +195,6 @@
     }
   }
 
-  /* Left Column: Sticky Honeycomb & Rank */
   .left-column {
     position: sticky;
     top: 108px;
@@ -380,7 +378,6 @@
     border-color: var(--text);
   }
 
-  /* Right Column Panels */
   .right-column {
     min-width: 0;
   }
@@ -393,7 +390,6 @@
     display: block;
   }
 
-  /* Words Panel */
   .found-box {
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -453,7 +449,6 @@
     padding: 12px 0;
   }
 
-  /* Meaning Panel (Unlocked Words Only) */
   .dict-list {
     display: flex;
     flex-direction: column;
@@ -506,7 +501,6 @@
     color: var(--text);
   }
 
-  /* Grid Panel */
   .hint-card {
     background: var(--bg);
     border: 1px solid var(--border);
@@ -611,7 +605,6 @@
     opacity: 0.75;
   }
 
-  /* Simple & Cryptic Clues Panels */
   .clues-header {
     display: flex;
     justify-content: space-between;
@@ -718,7 +711,6 @@
     border-color: var(--gold-dark);
   }
 
-  /* Google Sheets Settings Modal */
   .modal-backdrop {
     display: none;
     position: fixed;
@@ -786,7 +778,7 @@
 <header>
   <div class="header-top">
     <div class="brand">
-      <h1>SpellMaster 16</h1>
+      <h1>SpellMaster 17</h1>
     </div>
     <div class="header-actions">
       <select id="puzzleSelect" class="puzzle-select" aria-label="Select Puzzle"></select>
@@ -808,7 +800,6 @@
 
 <main>
   <div class="split-layout">
-    <!-- LEFT COLUMN: PERSISTENT HONEYCOMB & CONTROLS -->
     <aside class="left-column">
       <div class="rank-bar">
         <div class="rank-name" id="rankName">Beginner</div>
@@ -861,9 +852,7 @@
       </div>
     </aside>
 
-    <!-- RIGHT COLUMN: SWITCHABLE PANELS -->
     <div class="right-column">
-      <!-- PANEL 1: WORDS (Default) -->
       <section id="panel-words" class="panel active">
         <div class="found-box">
           <div class="found-header">
@@ -874,7 +863,6 @@
         </div>
       </section>
 
-      <!-- PANEL 2: GRID -->
       <section id="panel-grid" class="panel">
         <div class="hint-card">
           <div class="letters-banner" id="gridLetters"></div>
@@ -892,7 +880,6 @@
         </div>
       </section>
 
-      <!-- PANEL 3: SIMPLE CLUES -->
       <section id="panel-simple" class="panel">
         <div class="clues-header">
           <h2>Simplified Dictionary Clues</h2>
@@ -901,7 +888,6 @@
         <div class="clues-grid" id="simpleCluesContainer"></div>
       </section>
 
-      <!-- PANEL 4: CRYPTIC CLUES -->
       <section id="panel-cryptic" class="panel">
         <div class="clues-header">
           <h2>Cultural &amp; Cryptic Clues</h2>
@@ -910,7 +896,6 @@
         <div class="clues-grid" id="crypticCluesContainer"></div>
       </section>
 
-      <!-- PANEL 5: MEANING (Found Words Only, Alphabetical, One-Sentence Definition + Phonetic IPA) -->
       <section id="panel-meaning" class="panel">
         <div class="found-box">
           <div class="found-header">
@@ -924,7 +909,6 @@
   </div>
 </main>
 
-<!-- GOOGLE SHEETS DATABASE MODAL -->
 <div class="modal-backdrop" id="sheetModal">
   <div class="modal-card">
     <h3>Google Sheets Puzzle Database</h3>
@@ -941,9 +925,6 @@
 </div>
 
 <script>
-// ============================================================================
-// GOOGLE SHEETS SYNC CONFIGURATION & BUILT-IN PUZZLE DATABASE
-// ============================================================================
 const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1jojn4R9yFQcWPD5BlusxXuudH8XehfaIdZe2pjAFaEo/export?format=csv&gid=0";
 
 const BUILTIN_PUZZLES = [
@@ -987,8 +968,8 @@ const BUILTIN_PUZZLES = [
       { "word": "gated", "simple": "Closed off", "cryptic": "You can stand me up to the __ of hell (past)", "definition": "/ˈɡeɪ.tɪd/ Equipped with or enclosed by a gate." },
       { "word": "gene", "simple": "DNA", "cryptic": "Aptonym for DNA scientist", "definition": "/dʒiːn/ A unit of heredity transferred from a parent to offspring." },
       { "word": "gent", "simple": "Well mannered man", "cryptic": "Lady's man", "definition": "/dʒɛnt/ An informal term for a polite or well-mannered gentleman." },
-      { "word": "geode", "simple": "Hollow rock formations with minerals", "cryptic": "Poem of praise to G.E.?", "definition": "/ˈdʒiː.oʊd/ A hollow rock lined on the inside with crystals or mineral matter." },
-      { "word": "geotag", "simple": "Assignment of location", "cryptic": "Satellite location coordinates 'stuck' to a photo (like a price sticker)", "definition": "/ˈdʒiː.oʊ.tæɡ/ Electronic metadata identifying the geographical location of a photo or post." },
+      { "word": "geode", "simple": "Hollow rock formations with minerals", "cryptic": "Poem of praise to G.E.?", "definition": "/ˈɡiː.oʊd/ A hollow rock lined on the inside with crystals or mineral matter." },
+      { "word": "geotag", "simple": "Assignment of location", "cryptic": "Satellite location coordinates 'stuck' to a photo (like a price sticker)", "definition": "/ˈɡiː.oʊ.tæɡ/ Electronic metadata identifying the geographical location of a photo or post." },
       { "word": "gnat", "simple": "Tiny flying annoying insect", "cryptic": "Tiny insect", "definition": "/næt/ A small two-winged biting or nonbiting fly." },
       { "word": "goad", "simple": "Egg on", "cryptic": "Provoke", "definition": "/ɡoʊd/ To provoke or annoy someone so as to stimulate an action or reaction." },
       { "word": "goaded", "simple": "Provoked", "cryptic": "Provoke (past)", "definition": "/ˈɡoʊ.dɪd/ Provoked or urged on persistently." },
@@ -1092,9 +1073,6 @@ const BUILTIN_PUZZLES = [
 
 let PUZZLES = [...BUILTIN_PUZZLES];
 
-// ============================================================================
-// APP STATE, LIVE DICTIONARY CACHE & 10-MINUTE IDLE RESET
-// ============================================================================
 let currentPuzzleIdx = 0;
 let currentInput = "";
 let foundWords = new Set();
@@ -1117,9 +1095,6 @@ function saveDictCache() {
   } catch (e) {}
 }
 
-// ============================================================================
-// GOOGLE SHEETS CSV PARSER & SYNC ENGINE
-// ============================================================================
 function getSheetUrl() {
   try {
     const saved = localStorage.getItem("sb_sheet_url");
@@ -1222,19 +1197,28 @@ function buildPuzzlesFromRows(rows) {
     const r = rows[i];
     if (!r || !r[idxId] || !r[idxWord]) continue;
     const pid = String(r[idxId]).trim();
-    if (pid.toLowerCase() === "puzzle_id") continue;
+    if (!pid || pid.toLowerCase() === "puzzle_id") continue;
+
+    const cleanCenter = String(r[idxCenter] || "").trim().toLowerCase().replace(/[^a-z]/g, "").slice(0, 1);
+    const rawOuter = String(r[idxOuter] || "").trim().toLowerCase().replace(/[^a-z]/g, "");
 
     if (!map.has(pid)) {
-      const rawOuter = String(r[idxOuter] || "").trim().toLowerCase().replace(/[^a-z]/g, "");
       map.set(pid, {
         id: pid,
         title: String(r[idxTitle] || pid).trim(),
-        center: String(r[idxCenter] || "").trim().toLowerCase(),
+        center: cleanCenter,
         outer: rawOuter.split(""),
         words: []
       });
+    } else {
+      const existing = map.get(pid);
+      if (!existing.center && cleanCenter) existing.center = cleanCenter;
+      if ((!existing.outer || existing.outer.length === 0) && rawOuter) existing.outer = rawOuter.split("");
     }
-    const word = String(r[idxWord]).trim().toLowerCase();
+
+    const word = String(r[idxWord]).trim().toLowerCase().replace(/[^a-z]/g, "");
+    if (!word) continue;
+
     const entry = map.get(pid);
     if (!entry.words.some(w => w.word === word)) {
       entry.words.push({
@@ -1246,7 +1230,7 @@ function buildPuzzlesFromRows(rows) {
     }
   }
 
-  const result = Array.from(map.values());
+  const result = Array.from(map.values()).filter(p => p.center && p.outer.length > 0 && p.words.length > 0);
   result.forEach(p => p.words.sort((a, b) => a.word.localeCompare(b.word)));
   return result;
 }
@@ -1293,7 +1277,7 @@ function fetchSheetViaJsonp(url) {
       if (!response || response.status !== "ok" || !response.table) {
         const reason = (response && response.errors && response.errors[0])
           ? (response.errors[0].detailed_message || response.errors[0].message)
-          : "Sheet access denied or invalid response";
+          : "Sheet access denied or tab gid not found";
         return reject(new Error(reason));
       }
 
@@ -1315,7 +1299,7 @@ function fetchSheetViaJsonp(url) {
 
     script.onerror = function() {
       cleanup();
-      reject(new Error("Script load blocked (check internet connection, Safari Content Blockers, or Sheet sharing)"));
+      reject(new Error("Script load blocked (check internet, Safari blockers, or 'Anyone with the link: Viewer' sharing)"));
     };
 
     const tqx = encodeURIComponent(`version:0.6;responseHandler:${cbName}`);
@@ -1376,26 +1360,19 @@ async function syncFromGoogleSheets(silent = false) {
 
   try {
     let rows;
-    const isLocalFile = window.location.protocol === "file:" || window.location.origin === "null";
-
-    if (isLocalFile) {
-      try {
-        rows = await fetchSheetViaJsonp(url);
-      } catch (jsonpErr) {
-        const csvText = await fetchSheetTextWithFallback(url);
-        rows = parseCSV(csvText);
-      }
-    } else {
+    try {
+      rows = await fetchSheetViaJsonp(url);
+    } catch (jsonpErr) {
       try {
         const csvText = await fetchSheetTextWithFallback(url);
         rows = parseCSV(csvText);
       } catch (fetchErr) {
-        rows = await fetchSheetViaJsonp(url);
+        throw jsonpErr;
       }
     }
 
     const syncedPuzzles = buildPuzzlesFromRows(rows);
-    if (syncedPuzzles.length === 0) throw new Error("No puzzles found in sheet.");
+    if (syncedPuzzles.length === 0) throw new Error("No valid puzzles found in sheet tab gid=" + info.gid);
 
     const prevId = getPuzzle() ? getPuzzle().id : null;
     PUZZLES = syncedPuzzles;
@@ -1418,18 +1395,15 @@ async function syncFromGoogleSheets(silent = false) {
     syncBtnLabel.textContent = "Sync";
     syncDot.style.background = "var(--danger)";
     const protoHint = (window.location.protocol === "file:")
-      ? " Tip: If opening on iPad/iPhone inside Files Quick Look, open in Safari instead (Quick Look blocks all internet access)."
+      ? " Tip: Open in Safari over HTTPS or a local server rather than Files Quick Look."
       : "";
-    syncStatusMsg.textContent = "Sync note: " + err.message + protoHint + " (Using offline database).";
+    syncStatusMsg.textContent = "Sync note: " + err.message + protoHint + " (Using cached/offline puzzles).";
     syncStatusMsg.style.color = "var(--danger)";
-    if (!silent) showToast("Offline mode — tap gear icon for details", false);
+    if (!silent) showToast("Sync failed — tap gear icon for details", false);
     return false;
   }
 }
 
-// ============================================================================
-// OPEN-SOURCE DICTIONARY LOOKUP (WIKTIONARY / FREEDICTIONARYAPI FALLBACK)
-// ============================================================================
 function splitPhoneticAndDefinition(rawText) {
   const clean = String(rawText || "").trim();
   const ipaMatch = clean.match(/^(\/[^/]+\/)\s*(.*)$/);
@@ -1492,15 +1466,12 @@ async function fetchFreeDictionaryEntry(word) {
       }
     }
   } catch (e) {
-    // Offline or not found; fallback to sheet/simple clue remains active
+    // Offline or not found
   } finally {
     inflightDictLookups.delete(key);
   }
 }
 
-// ============================================================================
-// CORE GAME LOGIC & NAVIGATION
-// ============================================================================
 function switchPanel(panelName) {
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-tab") === panelName);
@@ -1584,9 +1555,6 @@ function loadProgress() {
   currentInput = "";
 }
 
-// ============================================================================
-// UI RENDERING
-// ============================================================================
 function showToast(msg, pangram) {
   const el = document.getElementById("toastMsg");
   el.textContent = msg;
@@ -1893,9 +1861,6 @@ function refreshAllViews() {
   renderClues("cryptic");
 }
 
-// ============================================================================
-// GAME ACTIONS & IPAD-SAFE SINGLE-TAP BINDING
-// ============================================================================
 function addLetter(ch) {
   if (!ch || currentInput.length >= 18) return;
   currentInput += ch.toLowerCase();
@@ -1973,9 +1938,6 @@ function bindTapAction(el, handler) {
   });
 }
 
-// ============================================================================
-// EVENT LISTENERS & INITIALIZATION
-// ============================================================================
 function init() {
   try {
     const cached = localStorage.getItem("sb_cached_puzzles_v4");
@@ -2109,7 +2071,7 @@ function init() {
   refreshAllViews();
   resetIdleTimer();
 
-  syncFromGoogleSheets(true);
+  syncFromGoogleSheets(false);
 }
 
 if (document.readyState === "loading") {
