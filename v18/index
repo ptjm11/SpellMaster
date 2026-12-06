@@ -1,0 +1,2149 @@
+
+SpellMaster18.html
+100%
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SpellMaster 18">
+<title>SpellMaster 18</title>
+<style>
+ :root {
+ --bg: #ffffff;
+ --surface: #f7f7f7;
+ --border: #e2e2e2;
+ --text: #1a1a1a;
+ --muted: #6e6e6e;
+ --green: #58b85c;
+ --green-dark: #16a34a;
+ --green-tint: #dcfce7;
+ --tile-gray: #bdbdbd;
+ --success: #16a34a;
+ --danger: #dc2626;
+ }
+
+ * {
+ box-sizing: border-box;
+ -webkit-tap-highlight-color: transparent;
+ -webkit-user-select: none;
+ user-select: none;
+ }
+
+ button,
+ select,
+ .tab-btn,
+ .ctrl-btn,
+ .sync-btn,
+ .gear-btn,
+ .hex-group {
+ touch-action: manipulation;
+ }
+
+ body {
+ margin: 0;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ background: var(--bg);
+ color: var(--text);
+ display: flex;
+ flex-direction: column;
+ min-height: 100vh;
+ }
+
+ header {
+ border-bottom: 1px solid var(--border);
+ padding: 12px 20px;
+ background: var(--bg);
+ position: sticky;
+ top: 0;
+ z-index: 50;
+ }
+
+ .header-top {
+ max-width: 1120px;
+ margin: 0 auto 10px auto;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 12px;
+ flex-wrap: wrap;
+ }
+
+ .brand h1 {
+ font-size: 1.35rem;
+ font-weight: 800;
+ margin: 0;
+ letter-spacing: -0.02em;
+ }
+
+ .header-actions {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ flex-wrap: wrap;
+ }
+
+ .puzzle-select {
+ padding: 6px 12px;
+ border-radius: 8px;
+ border: 1px solid var(--border);
+ background: var(--surface);
+ font-size: 0.9rem;
+ font-weight: 600;
+ color: var(--text);
+ cursor: pointer;
+ max-width: 280px;
+ }
+
+ .sync-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 6px 12px;
+ border-radius: 8px;
+ border: 1px solid var(--border);
+ background: var(--surface);
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--text);
+ cursor: pointer;
+ transition: background 0.15s ease;
+ }
+
+ .sync-btn:hover {
+ background: #ececec;
+ }
+
+ .sync-btn:active {
+ background: #e2e2e2;
+ }
+
+ .sync-dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ background: var(--muted);
+ display: inline-block;
+ flex-shrink: 0;
+ }
+
+ .gear-btn {
+ padding: 6px 9px;
+ border-radius: 8px;
+ border: 1px solid var(--border);
+ background: var(--surface);
+ font-size: 0.9rem;
+ color: var(--muted);
+ cursor: pointer;
+ line-height: 1;
+ }
+
+ .gear-btn:hover {
+ color: var(--text);
+ background: #ececec;
+ }
+
+ nav.tabs {
+ max-width: 1120px;
+ margin: 0 auto;
+ display: grid;
+ grid-template-columns: repeat(5, 1fr);
+ gap: 8px;
+ }
+
+ @media (max-width: 600px) {
+ nav.tabs {
+ grid-template-columns: repeat(3, 1fr);
+ }
+ }
+
+ .tab-btn {
+ padding: 10px 6px;
+ border: 1px solid var(--border);
+ background: var(--surface);
+ border-radius: 10px;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--muted);
+ cursor: pointer;
+ transition: all 0.15s ease;
+ text-align: center;
+ }
+
+ .tab-btn.active {
+ background: var(--text);
+ color: #ffffff;
+ border-color: var(--text);
+ }
+
+ main {
+ flex: 1;
+ max-width: 1120px;
+ width: 100%;
+ margin: 0 auto;
+ padding: 18px 20px;
+ }
+
+ .split-layout {
+ display: grid;
+ grid-template-columns: 360px 1fr;
+ gap: 24px;
+ align-items: start;
+ }
+
+ @media (max-width: 740px) {
+ .split-layout {
+ grid-template-columns: 1fr;
+ }
+ }
+
+ .left-column {
+ position: sticky;
+ top: 108px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ background: var(--bg);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ padding: 16px;
+ }
+
+ @media (max-width: 740px) {
+ .left-column {
+ position: static;
+ }
+ }
+
+ .rank-bar {
+ width: 100%;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ margin-bottom: 12px;
+ padding: 9px 12px;
+ background: var(--surface);
+ border-radius: 10px;
+ }
+
+ .rank-name {
+ font-weight: 700;
+ font-size: 0.95rem;
+ white-space: nowrap;
+ }
+
+ .progress-track {
+ flex: 1;
+ height: 7px;
+ background: #dcdcdc;
+ border-radius: 999px;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .progress-fill {
+ height: 100%;
+ background: var(--green);
+ border-radius: 999px;
+ transition: width 0.3s ease;
+ }
+
+ .score-pill {
+ background: #dc2626;
+ color: #ffffff;
+ font-weight: 800;
+ padding: 3px 10px;
+ border-radius: 999px;
+ font-size: 0.88rem;
+ white-space: nowrap;
+ transition: background-color 0.3s ease, color 0.3s ease;
+ }
+
+ .toast {
+ height: 28px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ margin-bottom: 6px;
+ }
+
+ .toast span {
+ background: var(--text);
+ color: #fff;
+ padding: 4px 12px;
+ border-radius: 6px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ opacity: 0;
+ transition: opacity 0.2s ease;
+ }
+
+ .toast span.show {
+ opacity: 1;
+ }
+
+ .toast span.pangram {
+ background: var(--green);
+ color: #ffffff;
+ }
+
+ .input-display {
+ min-height: 44px;
+ font-size: 1.85rem;
+ font-weight: 800;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ margin-bottom: 10px;
+ }
+
+ .input-display .center-char {
+ color: var(--green-dark);
+ }
+
+ .input-display .invalid-char {
+ color: #b0b0b0;
+ }
+
+ .cursor {
+ display: inline-block;
+ width: 2.5px;
+ height: 28px;
+ background: var(--green-dark);
+ margin-left: 2px;
+ animation: blink 1s infinite;
+ }
+
+ .master-mortarboard {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ margin-left: 6px;
+ color: var(--green);
+ }
+
+ .master-mortarboard svg {
+ width: 34px;
+ height: 34px;
+ display: block;
+ fill: currentColor;
+ }
+
+ @keyframes blink {
+ 0%, 49% { opacity: 1; }
+ 50%, 100% { opacity: 0; }
+ }
+
+ .hive-container {
+ width: 264px;
+ height: 254px;
+ margin: 2px auto 16px auto;
+ }
+
+ .hive-container svg {
+ display: block;
+ overflow: visible;
+ }
+
+ .hex-group {
+ cursor: pointer;
+ }
+
+ .hex-poly {
+ fill: var(--tile-gray);
+ transition: opacity 0.12s ease;
+ }
+
+ .hex-group:active .hex-poly {
+ opacity: 0.82;
+ }
+
+ .hex-center .hex-poly {
+ fill: var(--green);
+ }
+
+ .hex-letter {
+ font-size: 28px;
+ font-weight: 800;
+ fill: var(--text);
+ text-anchor: middle;
+ dominant-baseline: central;
+ pointer-events: none;
+ }
+
+ .controls {
+ display: flex;
+ gap: 10px;
+ justify-content: center;
+ width: 100%;
+ }
+
+ .ctrl-btn {
+ padding: 11px 18px;
+ border-radius: 999px;
+ border: 1px solid var(--border);
+ background: var(--bg);
+ font-size: 0.92rem;
+ font-weight: 600;
+ color: var(--text);
+ cursor: pointer;
+ }
+
+ .ctrl-btn:active {
+ background: var(--surface);
+ }
+
+ .ctrl-btn.primary {
+ background: var(--text);
+ color: #fff;
+ border-color: var(--text);
+ }
+
+ .right-column {
+ min-width: 0;
+ }
+
+ .panel {
+ display: none;
+ }
+
+ .panel.active {
+ display: block;
+ }
+
+ .found-box {
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ padding: 18px;
+ min-height: 445px;
+ display: flex;
+ flex-direction: column;
+ background: var(--bg);
+ }
+
+ .found-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding-bottom: 12px;
+ border-bottom: 1px solid var(--border);
+ margin-bottom: 14px;
+ font-weight: 700;
+ font-size: 0.98rem;
+ }
+
+ .reset-link {
+ background: none;
+ border: none;
+ color: var(--muted);
+ font-size: 0.84rem;
+ text-decoration: underline;
+ cursor: pointer;
+ }
+
+ .found-list {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+ gap: 8px;
+ align-content: start;
+ }
+
+ .word-chip {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ padding: 6px 11px;
+ border-radius: 8px;
+ font-size: 0.92rem;
+ font-weight: 500;
+ text-transform: capitalize;
+ }
+
+ .word-chip.pangram {
+ background: var(--green-tint);
+ border-color: var(--green-dark);
+ font-weight: 800;
+ }
+
+ .empty-words {
+ color: var(--muted);
+ font-size: 0.94rem;
+ padding: 12px 0;
+ }
+
+ .dict-list {
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ }
+
+ .dict-entry {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 11px 14px;
+ line-height: 1.45;
+ }
+
+ .dict-entry.pangram {
+ background: #f0fdf4;
+ border-color: var(--green-dark);
+ }
+
+ .dict-word-row {
+ display: flex;
+ align-items: baseline;
+ gap: 8px;
+ flex-wrap: wrap;
+ margin-bottom: 3px;
+ }
+
+ .dict-word {
+ font-size: 1.02rem;
+ font-weight: 800;
+ text-transform: capitalize;
+ color: var(--text);
+ }
+
+ .dict-ipa {
+ font-family: "Lucida Sans Unicode", "DejaVu Sans", Arial, sans-serif;
+ font-size: 0.88rem;
+ color: var(--muted);
+ }
+
+ .dict-pos {
+ font-size: 0.78rem;
+ font-weight: 700;
+ font-style: italic;
+ color: var(--muted);
+ }
+
+ .dict-def {
+ font-size: 0.92rem;
+ color: var(--text);
+ }
+
+ .hint-card {
+ background: var(--bg);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ padding: 18px;
+ margin-bottom: 16px;
+ }
+
+ .letters-banner {
+ font-size: 1.2rem;
+ font-weight: 800;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+
+ .letters-banner .center-badge {
+ background: var(--green);
+ color: #ffffff;
+ padding: 2px 8px;
+ border-radius: 6px;
+ margin-right: 4px;
+ }
+
+ .stats-line {
+ font-size: 0.86rem;
+ font-weight: 700;
+ color: var(--muted);
+ margin-bottom: 12px;
+ }
+
+ .toggle-row {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-bottom: 14px;
+ font-size: 0.88rem;
+ font-weight: 600;
+ }
+
+ .matrix-wrap {
+ overflow-x: auto;
+ }
+
+ table.hint-table {
+ width: 100%;
+ border-collapse: collapse;
+ text-align: center;
+ font-size: 0.9rem;
+ }
+
+ table.hint-table th,
+ table.hint-table td {
+ padding: 8px 5px;
+ border-bottom: 1px solid var(--border);
+ }
+
+ table.hint-table th {
+ background: var(--surface);
+ font-weight: 800;
+ }
+
+ table.hint-table td:first-child {
+ font-weight: 800;
+ text-transform: uppercase;
+ background: var(--surface);
+ width: 38px;
+ }
+
+ table.hint-table tr:last-child td {
+ font-weight: 800;
+ background: var(--surface);
+ }
+
+ .done-mark {
+ color: var(--success);
+ font-weight: 800;
+ }
+
+ .two-letter-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+ gap: 8px;
+ }
+
+ .tl-badge {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ padding: 7px 6px;
+ border-radius: 8px;
+ font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+ font-size: 0.88rem;
+ font-weight: 700;
+ text-transform: uppercase;
+ text-align: center;
+ }
+
+ .tl-badge.complete {
+ color: var(--success);
+ background: #f0fdf4;
+ border-color: #bbf7d0;
+ text-decoration: line-through;
+ opacity: 0.75;
+ }
+
+ .clues-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 14px;
+ flex-wrap: wrap;
+ gap: 8px;
+ }
+
+ .clues-header h2 {
+ margin: 0;
+ font-size: 1.12rem;
+ }
+
+ .remaining-pill {
+ background: var(--surface);
+ border: 1px solid var(--border);
+ padding: 5px 12px;
+ border-radius: 999px;
+ font-size: 0.86rem;
+ font-weight: 700;
+ }
+
+ .clues-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 12px;
+ align-items: start;
+ }
+
+ @media (max-width: 960px) {
+ .clues-grid {
+ grid-template-columns: 1fr;
+ }
+ }
+
+ .clue-group {
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 12px 14px;
+ background: var(--bg);
+ break-inside: avoid;
+ }
+
+ .clue-prefix {
+ font-size: 0.98rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ color: var(--text);
+ border-bottom: 1px solid var(--border);
+ padding-bottom: 6px;
+ margin-bottom: 8px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+
+ .clue-prefix.all-found {
+ color: var(--success);
+ }
+
+ .clue-item {
+ padding: 5px 0;
+ font-size: 0.92rem;
+ line-height: 1.4;
+ display: flex;
+ gap: 8px;
+ align-items: baseline;
+ }
+
+ .clue-item.found {
+ color: #9ca3af;
+ }
+
+ .clue-item.found .clue-text {
+ text-decoration: line-through;
+ color: #9ca3af;
+ }
+
+ .clue-item.found .clue-len {
+ opacity: 0.6;
+ }
+
+ .found-tick {
+ color: var(--success);
+ font-weight: 900;
+ font-size: 0.95rem;
+ flex-shrink: 0;
+ }
+
+ .clue-len {
+ font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+ font-weight: 800;
+ background: var(--surface);
+ border: 1px solid var(--border);
+ padding: 1px 6px;
+ border-radius: 6px;
+ font-size: 0.8rem;
+ flex-shrink: 0;
+ }
+
+ .clue-len.pangram-tag {
+ background: var(--green-tint);
+ border-color: var(--green-dark);
+ }
+
+ .modal-backdrop {
+ display: none;
+ position: fixed;
+ inset: 0;
+ background: rgba(0, 0, 0, 0.45);
+ z-index: 100;
+ align-items: center;
+ justify-content: center;
+ padding: 16px;
+ }
+
+ .modal-backdrop.open {
+ display: flex;
+ }
+
+ .modal-card {
+ background: var(--bg);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ max-width: 480px;
+ width: 100%;
+ padding: 20px;
+ box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+ }
+
+ .modal-card h3 {
+ margin: 0 0 8px 0;
+ font-size: 1.1rem;
+ }
+
+ .modal-card p {
+ margin: 0 0 12px 0;
+ font-size: 0.88rem;
+ color: var(--muted);
+ line-height: 1.45;
+ }
+
+ .modal-input {
+ width: 100%;
+ padding: 9px 12px;
+ border: 1px solid var(--border);
+ border-radius: 8px;
+ font-size: 0.88rem;
+ margin-bottom: 10px;
+ user-select: text;
+ -webkit-user-select: text;
+ }
+
+ .sync-status-line {
+ font-size: 0.84rem;
+ font-weight: 600;
+ margin-bottom: 14px;
+ min-height: 18px;
+ }
+
+ .modal-actions {
+ display: flex;
+ justify-content: flex-end;
+ gap: 8px;
+ }
+</style>
+</head>
+<body>
+
+<header>
+ <div class="header-top">
+ <div class="brand">
+ <h1>SpellMaster 18</h1>
+ </div>
+ <div class="header-actions">
+ <select id="puzzleSelect" class="puzzle-select" aria-label="Select Puzzle"></select>
+ <button id="syncBtn" class="sync-btn" title="Sync puzzles from Google Sheets">
+ <span class="sync-dot" id="syncDot"></span>
+ <span id="syncBtnLabel">Sync</span>
+ </button>
+ <button id="sheetSettingsBtn" class="gear-btn" title="Google Sheets Database Settings" aria-label="Google Sheets Settings">&#9881;</button>
+ </div>
+ </div>
+ <nav class="tabs">
+ <button class="tab-btn active" data-tab="words">Words</button>
+ <button class="tab-btn" data-tab="grid">Grid</button>
+ <button class="tab-btn" data-tab="simple">Simple</button>
+ <button class="tab-btn" data-tab="cryptic">Cryptic</button>
+ <button class="tab-btn" data-tab="meaning">Meaning</button>
+ </nav>
+</header>
+
+<main>
+ <div class="split-layout">
+ <aside class="left-column">
+ <div class="rank-bar">
+ <div class="rank-name" id="rankName">Beginner</div>
+ <div class="progress-track">
+ <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+ </div>
+ <div class="score-pill" id="scorePill"><span id="scoreVal">0</span> pts</div>
+ </div>
+
+ <div class="toast"><span id="toastMsg">Message</span></div>
+ <div class="input-display" id="inputDisplay"><span class="cursor"></span></div>
+
+ <div class="hive-container">
+ <svg viewBox="0 0 280 270" width="100%" height="100%">
+ <g class="hex-group hex-center" id="hex-center" transform="translate(140, 135)">
+ <rect class="hex-poly" x="-38" y="-38" width="76" height="76" rx="4"></rect>
+ <text class="hex-letter" id="letter-center"></text>
+ </g>
+ <g class="hex-group" data-outer="0" transform="translate(97, 49)">
+ <rect class="hex-poly" x="-38" y="-38" width="76" height="76" rx="4"></rect>
+ <text class="hex-letter" id="letter-0"></text>
+ </g>
+ <g class="hex-group" data-outer="1" transform="translate(183, 49)">
+ <rect class="hex-poly" x="-38" y="-38" width="76" height="76" rx="4"></rect>
+ <text class="hex-letter" id="letter-1"></text>
+ </g>
+ <g class="hex-group" data-outer="2" transform="translate(226, 135)">
+ <rect class="hex-poly" x="-38" y="-38" width="76" height="76" rx="4"></rect>
+ <text class="hex-letter" id="letter-2"></text>
+ </g>
+ <g class="hex-group" data-outer="3" transform="translate(183, 221)">
+ <rect class="hex-poly" x="-38" y="-38" width="76" height="76" rx="4"></rect>
+ <text class="hex-letter" id="letter-3"></text>
+ </g>
+ <g class="hex-group" data-outer="4" transform="translate(97, 221)">
+ <rect class="hex-poly" x="-38" y="-38" width="76" height="76" rx="4"></rect>
+ <text class="hex-letter" id="letter-4"></text>
+ </g>
+ <g class="hex-group" data-outer="5" transform="translate(54, 135)">
+ <rect class="hex-poly" x="-38" y="-38" width="76" height="76" rx="4"></rect>
+ <text class="hex-letter" id="letter-5"></text>
+ </g>
+ </svg>
+ </div>
+
+ <div class="controls">
+ <button class="ctrl-btn" id="btnDelete">Delete</button>
+ <button class="ctrl-btn" id="btnShuffle">Shuffle</button>
+ <button class="ctrl-btn primary" id="btnEnter">Enter</button>
+ </div>
+ </aside>
+
+ <div class="right-column">
+ <section id="panel-words" class="panel active">
+ <div class="found-box">
+ <div class="found-header">
+ <span id="foundCount">You have found 0 words</span>
+ <button class="reset-link" id="btnReset">Reset Puzzle</button>
+ </div>
+ <div class="found-list" id="foundList"></div>
+ </div>
+ </section>
+
+ <section id="panel-grid" class="panel">
+ <div class="hint-card">
+ <div class="letters-banner" id="gridLetters"></div>
+ <div class="stats-line" id="gridStats"></div>
+ <label class="toggle-row">
+ <input type="checkbox" id="toggleRemainingOnly" checked>
+ Show remaining unfound counts only
+ </label>
+ <div class="matrix-wrap" id="matrixContainer"></div>
+ </div>
+
+ <div class="hint-card">
+ <h3 style="margin-top:0; margin-bottom:12px; font-size:1.02rem;">Two-Letter List</h3>
+ <div class="two-letter-grid" id="twoLetterContainer"></div>
+ </div>
+ </section>
+
+ <section id="panel-simple" class="panel">
+ <div class="clues-header">
+ <h2>Simplified Dictionary Clues</h2>
+ <span class="remaining-pill" id="simpleRemainingBadge">0 found</span>
+ </div>
+ <div class="clues-grid" id="simpleCluesContainer"></div>
+ </section>
+
+ <section id="panel-cryptic" class="panel">
+ <div class="clues-header">
+ <h2>Cultural &amp; Cryptic Clues</h2>
+ <span class="remaining-pill" id="crypticRemainingBadge">0 found</span>
+ </div>
+ <div class="clues-grid" id="crypticCluesContainer"></div>
+ </section>
+
+ <section id="panel-meaning" class="panel">
+ <div class="found-box">
+ <div class="found-header">
+ <span id="dictCount">Meaning (0 words unlocked)</span>
+ <span style="font-size:0.8rem; font-weight:500; color:var(--muted);">Wiktionary / Free Dictionary API</span>
+ </div>
+ <div class="dict-list" id="dictionaryList"></div>
+ </div>
+ </section>
+ </div>
+ </div>
+</main>
+
+<div class="modal-backdrop" id="sheetModal">
+ <div class="modal-card">
+ <h3>Google Sheets Puzzle Database</h3>
+ <p>
+ Enter the URL of your shared Google Sheet (columns: <code>puzzle_id, title, center, outer, word, simple, cryptic, definition</code>). Make sure sharing is set to <strong>Anyone with the link (Viewer)</strong>.
+ </p>
+ <input type="url" id="sheetUrlInput" class="modal-input" placeholder="https://docs.google.com/spreadsheets/d/...">
+ <div class="sync-status-line" id="syncStatusMsg"></div>
+ <div class="modal-actions">
+ <button class="ctrl-btn" id="btnCloseModal">Close</button>
+ <button class="ctrl-btn primary" id="btnSaveAndSync">Save &amp; Sync</button>
+ </div>
+ </div>
+</div>
+
+<script>
+const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1jojn4R9yFQcWPD5BlusxXuudH8XehfaIdZe2pjAFaEo/export?format=csv&gid=0";
+
+const BUILTIN_PUZZLES = [
+ {
+ "id": "p1",
+ "title": "Puzzle 1 - 3 Dec 2026 (G A D E N O T)",
+ "center": "g",
+ "outer": ["a", "d", "e", "n", "o", "t"],
+ "words": [
+ { "word": "adage", "simple": "Saying", "cryptic": "How old's a TV commercial?", "definition": "/ˈæd.ɪdʒ/ A short traditional saying expressing a general truth." },
+ { "word": "agate", "simple": "Quartz stone", "cryptic": "Rock band?", "definition": "/ˈæɡ.ət/ A finely banded ornamental variety of chalcedony quartz." },
+ { "word": "aged", "simple": "Existed a long time", "cryptic": "'Old' wine/cheese", "definition": "/eɪdʒd/ Having lived or existed for a very long time." },
+ { "word": "agenda", "simple": "Meeting items", "cryptic": "Meeting 'To-Do's", "definition": "/əˈdʒɛn.də/ A list of items to be discussed at a formal meeting." },
+ { "word": "agent", "simple": "Representative", "cryptic": "Jensen Huang's gal pal, maybe", "definition": "/ˈeɪ.dʒənt/ A person who acts on behalf of another person or group." },
+ { "word": "agog", "simple": "Eager", "cryptic": "Atty Gen is elderly rapper? Shock!", "definition": "/əˈɡɒɡ/ Very eager or curious to hear or see something." },
+ { "word": "dang", "simple": "Blast!", "cryptic": "'Heck!, Shut the front door!'", "definition": "/dæŋ/ An informal exclamation of mild annoyance or surprise." },
+ { "word": "dodge", "simple": "Evade", "cryptic": "Artfully, Dickensianly, evade", "definition": "/dɒdʒ/ To avoid someone or something by a sudden quick movement." },
+ { "word": "dodged", "simple": "Evaded", "cryptic": "Artfully, Dickensianly, evaded", "definition": "/dɒdʒd/ Avoided or evaded by moving quickly aside." },
+ { "word": "doge", "simple": "Chief magistrate in the republics of Venice and Genoa", "cryptic": "Musk's gov dept for a spell, and chief magistrate of Venetian republic", "definition": "/doʊdʒ/ The chief magistrate of the former republics of Venice and Genoa." },
+ { "word": "dogged", "simple": "Pursued", "cryptic": "Fido tests out of high school? Persistent pup!", "definition": "/ˈdɒɡ.ɪd/ Having or showing tenacity and grim persistence." },
+ { "word": "doggo", "simple": "Pet name for pet canine", "cryptic": "'Out, da__ Spot!' in Macbeth were talking to pup?", "definition": "/ˈdɒɡ.oʊ/ An affectionate slang term for a dog." },
+ { "word": "doggone", "simple": "Fido's not home", "cryptic": "Pup left it!", "definition": "/ˈdɒɡ.ɡɒn/ An informal mild oath expressing annoyance or emphasis." },
+ { "word": "dong", "simple": "Phallus / Vietnamese currency", "cryptic": "Vietnamese $", "definition": "/dɒŋ/ The basic monetary unit of Vietnam, or a deep resonant bell sound." },
+ { "word": "dotage", "simple": "Years of decline", "cryptic": "A 'period' of oldness", "definition": "/ˈdoʊ.tɪdʒ/ The period of life in which a person is old and weak." },
+ { "word": "edge", "simple": "Sharp side", "cryptic": "Razor's __", "definition": "/ɛdʒ/ The outside limit or sharpened side of an object or blade." },
+ { "word": "edged", "simple": "Sharpened blade for cutting", "cryptic": "Razor's __ (past)", "definition": "/ɛdʒd/ Provided with a border or a sharpened cutting side." },
+ { "word": "egad", "simple": "Expression of surprise", "cryptic": "Old timey 'omg!'", "definition": "/ɪˈɡæd/ An archaic exclamation expressing surprise, anger, or affirmation." },
+ { "word": "egged", "simple": "Urged on", "cryptic": "Threw hen fruit", "definition": "/ɛɡd/ Encouraged or urged someone on to do something." },
+ { "word": "eggnog", "simple": "Holiday cream and rum punch", "cryptic": "Xmas drink w/ cream & nutmeg", "definition": "/ˈɛɡ.nɒɡ/ A traditional festive drink made from milk, cream, sugar, whipped eggs, and spirits." },
+ { "word": "engage", "simple": "Promise to marry", "cryptic": "Hitched-to-get hitched", "definition": "/ɪnˈɡeɪdʒ/ To occupy or attract someone's interest, or pledge to marry." },
+ { "word": "engaged", "simple": "In use", "cryptic": "Hitched-to-get hitched (past)", "definition": "/ɪnˈɡeɪdʒd/ Busy, occupied, or formally pledged to be married." },
+ { "word": "gadded", "simple": "Gallivanted", "cryptic": "Traipsed like the 'fly' of Athens", "definition": "/ˈɡæd.ɪd/ Roamed around restlessly in search of amusement." },
+ { "word": "gadget", "simple": "Tool or device", "cryptic": "Doo-dad", "definition": "/ˈɡædʒ.ɪt/ A small mechanical or electronic device with a practical use." },
+ { "word": "gaga", "simple": "Crazy", "cryptic": "Nuts about Poker Face", "definition": "/ˈɡɑː.ɡɑː/ Enthusiastic, infatuated, or slightly senile." },
+ { "word": "gage", "simple": "Measures gas in car", "cryptic": "Diameter of shotgun", "definition": "/ɡeɪdʒ/ A valued object deposited as a guarantee, or a variant spelling of gauge." },
+ { "word": "gagged", "simple": "Almost vomited", "cryptic": "Silenced w/ sock", "definition": "/ɡæɡd/ Prevented from speaking, or choked and retched." },
+ { "word": "gang", "simple": "Group of friends", "cryptic": "Mob", "definition": "/ɡæŋ/ An organized group of people or close friends." },
+ { "word": "ganged", "simple": "Attacked by a group", "cryptic": "Mob (past)", "definition": "/ɡæŋd/ Formed into a group or teamed up together." },
+ { "word": "gannet", "simple": "Big marine bird", "cryptic": "Big media conglomerate (now USA Today)", "definition": "/ˈɡæn.ɪt/ A large white seabird with black wingtips that plunges into the sea for fish." },
+ { "word": "gate", "simple": "Door in a fence", "cryptic": "You can stand me up to the __ of hell", "definition": "/ɡeɪt/ A hinged barrier used to close an opening in a wall, fence, or hedge." },
+ { "word": "gated", "simple": "Closed off", "cryptic": "You can stand me up to the __ of hell (past)", "definition": "/ˈɡeɪ.tɪd/ Equipped with or enclosed by a gate." },
+ { "word": "gene", "simple": "DNA", "cryptic": "Aptonym for DNA scientist", "definition": "/dʒiːn/ A unit of heredity transferred from a parent to offspring." },
+ { "word": "gent", "simple": "Well mannered man", "cryptic": "Lady's man", "definition": "/dʒɛnt/ An informal term for a polite or well-mannered gentleman." },
+ { "word": "geode", "simple": "Hollow rock formations with minerals", "cryptic": "Poem of praise to G.E.?", "definition": "/ˈɡiː.oʊd/ A hollow rock lined on the inside with crystals or mineral matter." },
+ { "word": "geotag", "simple": "Assignment of location", "cryptic": "Satellite location coordinates 'stuck' to a photo (like a price sticker)", "definition": "/ˈɡiː.oʊ.tæɡ/ Electronic metadata identifying the geographical location of a photo or post." },
+ { "word": "gnat", "simple": "Tiny flying annoying insect", "cryptic": "Tiny insect", "definition": "/næt/ A small two-winged biting or nonbiting fly." },
+ { "word": "goad", "simple": "Egg on", "cryptic": "Provoke", "definition": "/ɡoʊd/ To provoke or annoy someone so as to stimulate an action or reaction." },
+ { "word": "goaded", "simple": "Provoked", "cryptic": "Provoke (past)", "definition": "/ˈɡoʊ.dɪd/ Provoked or urged on persistently." },
+ { "word": "goat", "simple": "Cud chewing animal with horns", "cryptic": "Barnyard billy", "definition": "/ɡoʊt/ A hardy domesticated ruminant mammal with horns and a beard." },
+ { "word": "goatee", "simple": "Small pointed beard", "cryptic": "Chin beard", "definition": "/ɡoʊˈtiː/ A small pointed beard grown on the chin." },
+ { "word": "goateed", "simple": "Has Van Dyke beard", "cryptic": "Chin beard (having)", "definition": "/ɡoʊˈtiːd/ Wearing a small pointed beard on the chin." },
+ { "word": "gonad", "simple": "Gamete gland", "cryptic": "Reproductive gland", "definition": "/ˈɡoʊ.næd/ An organ that produces gametes, such as a testis or ovary." },
+ { "word": "gone", "simple": "Exists no more", "cryptic": "Said bye", "definition": "/ɡɒn/ No longer present, departed, or used up." },
+ { "word": "gong", "simple": "Percussion disc", "cryptic": "Chinese cymbal/symbol", "definition": "/ɡɒŋ/ A metal disc with a turned rim that gives a resonant note when struck." },
+ { "word": "gonged", "simple": "Made Chinese disc chime", "cryptic": "Chinese cymbal/symbol (past)", "definition": "/ɡɒŋd/ Struck a metal disc to produce a resonant chime." },
+ { "word": "gonna", "simple": "Intending to do something (slang)", "cryptic": "Will, slang", "definition": "/ˈɡɒn.ə/ An informal contraction of 'going to'." },
+ { "word": "good", "simple": "Positive", "cryptic": "Not bad", "definition": "/ɡʊd/ To be desired or approved of; morally right or virtuous." },
+ { "word": "goon", "simple": "Thug", "cryptic": "(Thug) squad", "definition": "/ɡuːn/ A violent hired thug or a silly, foolish person." },
+ { "word": "gotta", "simple": "Informal must have or do", "cryptic": "Must, slangy", "definition": "/ˈɡɒt.ə/ An informal contraction of 'have got to'." },
+ { "word": "gotten", "simple": "Obtained", "cryptic": "Past perfect GET", "definition": "/ˈɡɒt.ən/ Past participle of get, meaning obtained or acquired." },
+ { "word": "nagged", "simple": "Reminded repeatedly", "cryptic": "Pestered", "definition": "/næɡd/ Annoyed or irritated someone with persistent fault-finding or requests." },
+ { "word": "negate", "simple": "Undo an opposite positive", "cryptic": "Multiply by -1", "definition": "/nɪˈɡeɪt/ To nullify or make ineffective." },
+ { "word": "negated", "simple": "Undid a positive", "cryptic": "Multiply by -1 (past)", "definition": "/nɪˈɡeɪ.tɪd/ Made ineffective or denied the existence of." },
+ { "word": "nonagon", "simple": "9 sides, 9 angles", "cryptic": "9-sided shape", "definition": "/ˈnɒn.ə.ɡɒn/ A plane geometric figure with nine straight sides and nine angles." },
+ { "word": "ogee", "simple": "S shaped line", "cryptic": "Architectural S-shape", "definition": "/ˈoʊ.dʒiː/ A double curve resembling the letter S, used in architecture and molding." },
+ { "word": "tagged", "simple": "Labeled w/ name", "cryptic": "Labeled", "definition": "/tæɡd/ Attached a label or identifying mark to something." },
+ { "word": "tang", "simple": "Sharp taste, flavor, or smell", "cryptic": "Astronaut's OJ", "definition": "/tæŋ/ A strong, sharp taste, flavor, or smell." },
+ { "word": "tangent", "simple": "Straight line that touches a curve at one point", "cryptic": "Sin/Cos", "definition": "/ˈtæn.dʒənt/ A straight line touching a curve at a single point, or a completely different line of thought." },
+ { "word": "tango", "simple": "Argentinian dance", "cryptic": "Takes two to T", "definition": "/ˈtæŋ.ɡoʊ/ A dramatic ballroom dance originating in Buenos Aires." },
+ { "word": "tangoed", "simple": "Did a ballroom dance", "cryptic": "Takes two to T (past)", "definition": "/ˈtæŋ.ɡoʊd/ Danced the Argentine tango." },
+ { "word": "teenage", "simple": "Between 12 and 20", "cryptic": "Older than 12", "definition": "/ˈtiːn.eɪdʒ/ Relating to or denoting a person aged between 13 and 19 years." },
+ { "word": "teenaged", "simple": "Between 12 and 20 (adj)", "cryptic": "Older than 12 (adj)", "definition": "/ˈtiːn.eɪdʒd/ In the adolescent years between thirteen and nineteen." },
+ { "word": "toga", "simple": "Roman garment", "cryptic": "Roman garb", "definition": "/ˈtoʊ.ɡə/ A loose flowing outer garment worn by citizens of ancient Rome." },
+ { "word": "togaed", "simple": "Was garbed like Gaius", "cryptic": "Roman garb (wearing)", "definition": "/ˈtoʊ.ɡəd/ Dressed in an ancient Roman toga." },
+ { "word": "togged", "simple": "Nicely dressed (up)", "cryptic": "Dressed", "definition": "/tɒɡd/ Dressed in smart or specialized clothing." },
+ { "word": "tong", "simple": "Grasping device", "cryptic": "Ice-cube picker-upper", "definition": "/tɒŋ/ An instrument with two movable arms used for grasping and lifting objects." },
+ { "word": "tonged", "simple": "Picked up ice", "cryptic": "Ice-cube picker-upper (past)", "definition": "/tɒŋd/ Grasped or lifted with a pair of tongs." },
+ { "word": "tonnage", "simple": "Ship's capacity", "cryptic": "Ship's volume weight", "definition": "/ˈtʌn.ɪdʒ/ Weight in tons, especially the cargo capacity of a ship." }
+ ]
+ },
+ {
+ "id": "p15",
+ "title": "Puzzle 15 - 5 Dec 2026 (A C F K O R T)",
+ "center": "a",
+ "outer": ["c", "f", "k", "o", "r", "t"],
+ "words": [
+ { "word": "actor", "simple": "Role-player", "cryptic": "Thespian", "definition": "/ˈæk.tər/ A person whose profession is acting on the stage, in movies, or on television." },
+ { "word": "afar", "simple": "At a distance", "cryptic": "Distant", "definition": "/əˈfɑːr/ At or to a great distance away." },
+ { "word": "afoot", "simple": "Underway", "cryptic": "12\"\"", "definition": "/əˈfʊt/ In preparation or progress; happening or beginning to happen." },
+ { "word": "afro", "simple": "Tightly curled hairstyle", "cryptic": "Hendrix hair", "definition": "/ˈæf.roʊ/ A hairstyle in which naturally curly hair is shaped into a full, rounded mass." },
+ { "word": "aorta", "simple": "Main artery of body", "cryptic": "Main artery", "definition": "/eɪˈɔːr.tə/ The main artery of the body, supplying oxygenated blood to the circulatory system." },
+ { "word": "arco", "simple": "Played on violin using bow", "cryptic": "Pirate's fave business? Or \"with the bow\"💎", "definition": "/ˈɑːr.koʊ/ A musical direction indicating that a stringed instrument should be played with the bow rather than plucked." },
+ { "word": "attack", "simple": "Assault", "cryptic": "\"Charge!\"", "definition": "/əˈtæk/ To take aggressive military or physical action against someone or something." },
+ { "word": "attar", "simple": "Fragrant oil", "cryptic": "Rose oil", "definition": "/ˈæt.ər/ A fragrant essential oil obtained from flower petals, especially roses." },
+ { "word": "attract", "simple": "Pull in", "cryptic": "Entice", "definition": "/əˈtrækt/ To cause someone or something to come toward a place or person by offering interest or appeal." },
+ { "word": "attractor", "simple": "Source of pull", "cryptic": "Entice w/ John Deere?💎", "definition": "/əˈtræk.tər/ A person, thing, or mathematical state that draws others toward itself." },
+ { "word": "cacao", "simple": "Chocolate seed", "cryptic": "Chocolate bean", "definition": "/kəˈkaʊ/ A tropical American evergreen tree whose seeds are roasted and ground to make cocoa and chocolate." },
+ { "word": "carat", "simple": "Unit of weight for diamonds", "cryptic": "Fink from L.A.?", "definition": "/ˈkær.ət/ A unit of weight for precious stones and pearls, equivalent to 200 milligrams." },
+ { "word": "carrot", "simple": "Crunchy orange (usually) veggie", "cryptic": "Auto's decay?", "definition": "/ˈkær.ət/ A tapering orange-colored root eaten as a vegetable." },
+ { "word": "cart", "simple": "Wagon for groceries", "cryptic": "Shopping buggy", "definition": "/kɑːrt/ A wheeled vehicle or basket pushed by hand to carry groceries or goods." },
+ { "word": "cataract", "simple": "Clouds the eye lens", "cryptic": "Cloud in eye💎", "definition": "/ˈkæt.ə.rækt/ A medical condition in which the lens of the eye becomes progressively opaque, resulting in blurred vision." },
+ { "word": "coat", "simple": "Outer winter garment", "cryptic": "Parka, e.g.", "definition": "/koʊt/ An outer garment worn outdoors, having sleeves and typically extending below the hips." },
+ { "word": "coatrack", "simple": "Where to hang winter garment", "cryptic": "Parka's torture device?", "definition": "/ˈkoʊt.ræk/ A standing pole or wall-mounted frame with hooks for hanging coats and hats." },
+ { "word": "coca", "simple": "Carbonated drink", "cryptic": "\"Bolivian marching powder\" plant💎", "definition": "/ˈkoʊ.kə/ A South American shrub whose leaves are the source of cocaine and traditional herbal stimulants." },
+ { "word": "cockatoo", "simple": "Parrot with erectile crest", "cryptic": "Baretta's bird Fred", "definition": "/ˌkɒk.əˈtuː/ A mostly white Australasian parrot with a prominent movable crest." },
+ { "word": "cocoa", "simple": "Nestle's powder", "cryptic": "Jeannie's beach", "definition": "/ˈkoʊ.koʊ/ A powder made from roasted and ground cacao seeds, or a hot drink made from it." },
+ { "word": "cofactor", "simple": "Joint cause of disease", "cryptic": "2 things jointly affect an outcome, e.g. diet & exercise role in disease", "definition": "/ˈkoʊˌfæk.tər/ A substance or contributing factor that acts together with another to produce an effect or enable enzyme activity." },
+ { "word": "crack", "simple": "A break or fissure", "cryptic": "Fissure", "definition": "/kræk/ A narrow line or fissure on the surface of something that has split without breaking apart." },
+ { "word": "craft", "simple": "Skill and experience", "cryptic": "\"Artisinal\" beer", "definition": "/kræft/ An activity involving skill in making things by hand, or a boat or aircraft." },
+ { "word": "croak", "simple": "Frog sound, or die", "cryptic": "Rrribbet!", "definition": "/kroʊk/ To make a deep, hoarse sound characteristic of a frog or raven." },
+ { "word": "fact", "simple": "Reality", "cryptic": "Truth", "definition": "/fækt/ A thing that is known or proved to be true." },
+ { "word": "factor", "simple": "Contributory element", "cryptic": "Truth_Consequences?", "definition": "/ˈfæk.tər/ A circumstance, fact, or influence that contributes to a result or outcome." },
+ { "word": "farro", "simple": "Hulled wheat", "cryptic": "Long distance paddle? Or Mia … Italian wheat!", "definition": "/ˈfɑːr.oʊ/ An ancient whole-grain wheat product widely used in Italian cooking." },
+ { "word": "fart", "simple": "Emit intestinal gas", "cryptic": "Wind breaker?", "definition": "/fɑːrt/ An emission of gas from the anus." },
+ { "word": "fora", "simple": "Meeting places", "cryptic": "What would ya do __ a Klondike bar?!", "definition": "/ˈfɔːr.ə/ Plural of forum, referring to public meeting places or venues for open discussion." },
+ { "word": "frack", "simple": "Inject water into shale", "cryptic": "Extract natural gas from shale by injecting liquid", "definition": "/fræk/ To extract oil or natural gas from deep rock formations by injecting high-pressure liquid." },
+ { "word": "frat", "simple": "College party house", "cryptic": "Delta dudes or Beta bros", "definition": "/fræt/ An informal term for a male college fraternity or its house." },
+ { "word": "karat", "simple": "Measure of gold", "cryptic": "🥕Gold purity measure e.g. 24K", "definition": "/ˈkær.ət/ A measure of the purity of gold, with pure gold being 24 karats." },
+ { "word": "kart", "simple": "Miniature racing car", "cryptic": "Super Mario ___", "definition": "/kɑːrt/ A small, low-slung open-wheel motor vehicle used for racing." },
+ { "word": "offtrack", "simple": "Betting away from the racecourse", "cryptic": "Horse race betting parlor", "definition": "/ˌɔːfˈtræk/ Located or taking place away from a racetrack, especially regarding legalized betting." },
+ { "word": "okra", "simple": "A fruit vegetable, green pods", "cryptic": "Gumbo green", "definition": "/ˈoʊ.krə/ A tall warm-season plant bearing edible green seed pods used in stews and gumbos." },
+ { "word": "orator", "simple": "Public speaker", "cryptic": "On a soapbox", "definition": "/ˈɔːr.ə.tər/ A skilled and eloquent public speaker." },
+ { "word": "orca", "simple": "Large whale", "cryptic": "Oreo-colored whale", "definition": "/ˈɔːr.kə/ A large black-and-white predatory toothed whale, also known as the killer whale." },
+ { "word": "rack", "simple": "Baker shelves", "cryptic": "Torture device", "definition": "/ræk/ A framework with bars, hooks, or shelves for holding or storing things." },
+ { "word": "raft", "simple": "Floating platform", "cryptic": "White water river \"boat\"", "definition": "/ræft/ A flat buoyant structure of timber or inflated material used as a boat or floating platform." },
+ { "word": "ratatat", "simple": "Short sharp taps", "cryptic": "Fink has ink?", "definition": "/ˌræt.əˈtæt/ A rapid series of sharp knocking or tapping sounds." },
+ { "word": "roar", "simple": "Lion cry", "cryptic": "You lion to me?!", "definition": "/rɔːr/ A full, deep, prolonged cry uttered by a lion or other large wild animal." },
+ { "word": "rotator", "simple": "Cuff supports shoulder muscles", "cryptic": "Spinning spud?💎", "definition": "/ˈroʊ.teɪ.tər/ Something that rotates, or a muscle that turns a part of the body such as the shoulder." },
+ { "word": "rotorcraft", "simple": "Helicopter or autogiro, e.g.", "cryptic": "Helicopter arts & ___?", "definition": "/ˈroʊ.tərˌkræft/ An aircraft, such as a helicopter or autogyro, that derives lift from rotating blades." },
+ { "word": "tack", "simple": "Nail", "cryptic": "Thumb _", "definition": "/tæk/ A small, sharp, broad-headed nail, or a course of action." },
+ { "word": "taco", "simple": "Folded tortilla with filling", "cryptic": "Tortilla treat", "definition": "/ˈtɑː.koʊ/ A traditional Mexican dish consisting of a folded tortilla filled with meat, beans, or vegetables." },
+ { "word": "tact", "simple": "Diplomacy", "cryptic": "Discretion", "definition": "/tækt/ Adroitness and sensitivity in dealing with others or with difficult issues." },
+ { "word": "taro", "simple": "Used to make poi", "cryptic": "Root vegetable the poi dog ponders", "definition": "/ˈtɑː.roʊ/ A tropical plant grown for its starchy, edible underground corm." },
+ { "word": "tarot", "simple": "Fortune telling card", "cryptic": "Fortune-teller card💎", "definition": "/ˈtær.oʊ/ A pack of seventy-eight playing cards used for fortune-telling and cartomancy." },
+ { "word": "tart", "simple": "Pastry", "cryptic": "Topic of Seinfeld's \"Unfrosted\" flick.", "definition": "/tɑːrt/ An open pastry case containing a sweet or savory filling, or sharp in taste." },
+ { "word": "tartar", "simple": "Calcified deposit on teeth", "cryptic": "KC₄H₅O₆ aka Cream of Ta_.", "definition": "/ˈtɑːr.tər/ A hard calcified deposit that forms on the teeth, or a white crystalline salt deposited during winemaking." },
+ { "word": "tattoo", "simple": "Body ink", "cryptic": "\"Da plane! Da plane!\" yeller", "definition": "/tæˈtuː/ A permanent design or mark made on the skin by inserting indelible pigment." },
+ { "word": "toccata", "simple": "Baroque music piece", "cryptic": "Bach's virtuosic 𝙏_ 𝘢𝘯𝘥 𝘍𝘶𝘨𝘶𝘦 𝘪𝘯 𝘋 𝘔𝘪𝘯𝘰𝘳 accompanies many an ominous scene💎", "definition": "/təˈkɑː.tə/ A virtuosic musical composition for a keyboard or plucked string instrument featuring fast-moving sections." },
+ { "word": "torta", "simple": "Mexican hamburger", "cryptic": "Mexican sandwich", "definition": "/ˈtɔːr.tə/ A traditional Mexican sandwich served on a crusty roll, or a sweet cake." },
+ { "word": "track", "simple": "A pathway or follow", "cryptic": "Oval raced around", "definition": "/træk/ A rough path, course laid out for racing, or mark left by a person or vehicle." },
+ { "word": "tract", "simple": "Large area", "cryptic": "Digestive channel", "definition": "/trækt/ A large continuous area of land, or a major bodily system of organs and passages." },
+ { "word": "tractor", "simple": "Farm vehicle", "cryptic": "John Deere, e.g.", "definition": "/ˈtræk.tər/ A powerful motor vehicle with large rear wheels used on farms for hauling equipment and trailers." }
+ ]
+ }
+];
+
+let PUZZLES = [...BUILTIN_PUZZLES];
+
+let currentPuzzleIdx = 0;
+let currentInput = "";
+let foundWords = new Set();
+let outerOrder = [];
+let toastTimer = null;
+let idleTimer = null;
+const IDLE_TIMEOUT_MS = 10 * 60 * 1000;
+const memoryFallback = {};
+let liveDictCache = {};
+const inflightDictLookups = new Set();
+
+try {
+ const savedDict = localStorage.getItem("sb_live_dict_v1");
+ if (savedDict) liveDictCache = JSON.parse(savedDict) || {};
+} catch (e) {}
+
+function saveDictCache() {
+ try {
+ localStorage.setItem("sb_live_dict_v1", JSON.stringify(liveDictCache));
+ } catch (e) {}
+}
+
+function getSheetUrl() {
+ try {
+ const saved = localStorage.getItem("sb_sheet_url");
+ if (saved && /\/spreadsheets\/d\/[a-zA-Z0-9-_]+/.test(saved)) {
+ return saved;
+ }
+ return DEFAULT_SHEET_URL;
+ } catch (e) {
+ return DEFAULT_SHEET_URL;
+ }
+}
+
+function extractSheetInfo(url) {
+ const m = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+ if (!m) return null;
+ const sheetId = m[1];
+ const gidMatch = url.match(/[?&#]gid=(\d+)/);
+ const gid = gidMatch ? gidMatch[1] : "0";
+ return { sheetId, gid };
+}
+
+function parseCSV(text) {
+ const rows = [];
+ let row = [];
+ let field = "";
+ let inQuotes = false;
+ for (let i = 0; i < text.length; i++) {
+ const ch = text[i];
+ const next = text[i + 1];
+ if (inQuotes) {
+ if (ch === '"' && next === '"') {
+ field += '"';
+ i++;
+ } else if (ch === '"') {
+ inQuotes = false;
+ } else {
+ field += ch;
+ }
+ } else {
+ if (ch === '"') {
+ inQuotes = true;
+ } else if (ch === ',') {
+ row.push(field);
+ field = "";
+ } else if (ch === '\n') {
+ row.push(field);
+ rows.push(row);
+ row = [];
+ field = "";
+ } else if (ch === '\r') {
+ // ignore CR
+ } else {
+ field += ch;
+ }
+ }
+ }
+ if (field.length > 0 || row.length > 0) {
+ row.push(field);
+ rows.push(row);
+ }
+ return rows;
+}
+
+function buildPuzzlesFromRows(rows) {
+ if (!rows || rows.length < 2) return [];
+
+ let headerRowIdx = 0;
+ for (let i = 0; i < Math.min(rows.length, 5); i++) {
+ const candidate = rows[i].map(h => String(h || "").trim().toLowerCase());
+ if (candidate.includes("puzzle_id") && candidate.includes("word")) {
+ headerRowIdx = i;
+ break;
+ }
+ }
+
+ const headers = rows[headerRowIdx].map(h => String(h || "").trim().toLowerCase());
+ let idxId = headers.indexOf("puzzle_id");
+ let idxTitle = headers.indexOf("title");
+ let idxCenter = headers.indexOf("center");
+ let idxOuter = headers.indexOf("outer");
+ let idxWord = headers.indexOf("word");
+ let idxSimple = headers.indexOf("simple");
+ let idxCryptic = headers.indexOf("cryptic");
+ let idxDefinition = headers.indexOf("definition");
+
+ let dataStartIdx = headerRowIdx + 1;
+ if (idxId === -1 || idxWord === -1 || idxCenter === -1 || idxOuter === -1) {
+ const firstRow = rows[0].map(c => String(c || "").trim().toLowerCase());
+ if (firstRow.length >= 5 && /^p\d+$/i.test(firstRow[0]) && firstRow[2].length === 1) {
+ idxId = 0; idxTitle = 1; idxCenter = 2; idxOuter = 3; idxWord = 4; idxSimple = 5; idxCryptic = 6;
+ idxDefinition = firstRow.length >= 8 ? 7 : -1;
+ dataStartIdx = 0;
+ } else {
+ throw new Error("Missing required columns (puzzle_id, title, center, outer, word)");
+ }
+ }
+
+ const map = new Map();
+ for (let i = dataStartIdx; i < rows.length; i++) {
+ const r = rows[i];
+ if (!r || !r[idxId] || !r[idxWord]) continue;
+ const pid = String(r[idxId]).trim();
+ if (!pid || pid.toLowerCase() === "puzzle_id") continue;
+
+ const cleanCenter = String(r[idxCenter] || "").trim().toLowerCase().replace(/[^a-z]/g, "").slice(0, 1);
+ const rawOuter = String(r[idxOuter] || "").trim().toLowerCase().replace(/[^a-z]/g, "");
+
+ if (!map.has(pid)) {
+ map.set(pid, {
+ id: pid,
+ title: String(r[idxTitle] || pid).trim(),
+ center: cleanCenter,
+ outer: rawOuter.split(""),
+ words: []
+ });
+ } else {
+ const existing = map.get(pid);
+ if (!existing.center && cleanCenter) existing.center = cleanCenter;
+ if ((!existing.outer || existing.outer.length === 0) && rawOuter) existing.outer = rawOuter.split("");
+ }
+
+ const word = String(r[idxWord]).trim().toLowerCase().replace(/[^a-z]/g, "");
+ if (!word) continue;
+
+ const entry = map.get(pid);
+ if (!entry.words.some(w => w.word === word)) {
+ entry.words.push({
+ word: word,
+ simple: idxSimple !== -1 ? String(r[idxSimple] || "").trim() : "",
+ cryptic: idxCryptic !== -1 ? String(r[idxCryptic] || "").trim() : "",
+ definition: idxDefinition !== -1 ? String(r[idxDefinition] || "").trim() : ""
+ });
+ }
+ }
+
+ const result = Array.from(map.values()).filter(p => p.center && p.outer.length > 0 && p.words.length > 0);
+ result.forEach(p => p.words.sort((a, b) => a.word.localeCompare(b.word)));
+ return result;
+}
+
+function populatePuzzleDropdown(preserveId = null) {
+ const select = document.getElementById("puzzleSelect");
+ select.innerHTML = "";
+ for (let idx = PUZZLES.length - 1; idx >= 0; idx--) {
+ const opt = document.createElement("option");
+ opt.value = idx;
+ opt.textContent = PUZZLES[idx].title;
+ select.appendChild(opt);
+ }
+
+ let targetIdx = PUZZLES.length > 0 ? PUZZLES.length - 1 : 0;
+ if (preserveId) {
+ const foundIdx = PUZZLES.findIndex(p => p.id === preserveId);
+ if (foundIdx !== -1) targetIdx = foundIdx;
+ }
+ currentPuzzleIdx = targetIdx;
+ select.value = String(targetIdx);
+}
+
+function fetchSheetViaJsonp(url) {
+ return new Promise((resolve, reject) => {
+ const info = extractSheetInfo(url);
+ if (!info) return reject(new Error("Invalid Google Sheet ID"));
+
+ const cbName = "sbGvizCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+ const script = document.createElement("script");
+ const timer = setTimeout(() => {
+ cleanup();
+ reject(new Error("Google Sheets request timed out (12s)"));
+ }, 12000);
+
+ function cleanup() {
+ clearTimeout(timer);
+ try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+ if (script.parentNode) script.parentNode.removeChild(script);
+ }
+
+ window[cbName] = function(response) {
+ cleanup();
+ if (!response || response.status !== "ok" || !response.table) {
+ const reason = (response && response.errors && response.errors[0])
+ ? (response.errors[0].detailed_message || response.errors[0].message)
+ : "Sheet access denied or tab gid not found";
+ return reject(new Error(reason));
+ }
+
+ const cols = (response.table.cols || []).map(c => (c.label || c.id || "").trim());
+ const rows = [];
+ if (cols.some(c => c.toLowerCase() === "puzzle_id")) {
+ rows.push(cols);
+ }
+
+ (response.table.rows || []).forEach(r => {
+ const vals = (r.c || []).map(cell => {
+ if (!cell || cell.v === null || cell.v === undefined) return "";
+ return String(cell.v);
+ });
+ rows.push(vals);
+ });
+ resolve(rows);
+ };
+
+ script.onerror = function() {
+ cleanup();
+ reject(new Error("Script load blocked (check internet, Safari blockers, or 'Anyone with the link: Viewer' sharing)"));
+ };
+
+ const tqx = encodeURIComponent(`version:0.6;responseHandler:${cbName}`);
+ script.src = `https://docs.google.com/spreadsheets/d/${info.sheetId}/gviz/tq?gid=${info.gid}&headers=1&tqx=${tqx}&_ts=${Date.now()}`;
+ document.head.appendChild(script);
+ });
+}
+
+async function fetchSheetTextWithFallback(url) {
+ const info = extractSheetInfo(url);
+ if (!info) throw new Error("Invalid Google Sheet URL");
+ const candidates = [
+ `https://docs.google.com/spreadsheets/d/${info.sheetId}/gviz/tq?tqx=out:csv&gid=${info.gid}`,
+ `https://docs.google.com/spreadsheets/d/${info.sheetId}/export?format=csv&gid=${info.gid}`
+ ];
+
+ let lastError = new Error("Unable to reach Google Sheets.");
+ for (const candidateUrl of candidates) {
+ try {
+ const cacheBusted = candidateUrl + "&_ts=" + Date.now();
+ const resp = await fetch(cacheBusted, {
+ method: "GET",
+ mode: "cors",
+ credentials: "omit",
+ cache: "no-store"
+ });
+ if (!resp.ok) {
+ lastError = new Error("HTTP " + resp.status + " from Google Sheets");
+ continue;
+ }
+ const text = await resp.text();
+ if (text.trim().startsWith("<!DOCTYPE html") || text.trim().startsWith("<html")) {
+ lastError = new Error("Sheet is private. Set sharing to 'Anyone with the link (Viewer)'.");
+ continue;
+ }
+ return text;
+ } catch (e) {
+ lastError = e;
+ }
+ }
+ throw lastError;
+}
+
+async function syncFromGoogleSheets(silent = false, selectNewest = false) {
+ const url = getSheetUrl();
+ const info = extractSheetInfo(url);
+ const syncBtnLabel = document.getElementById("syncBtnLabel");
+ const syncDot = document.getElementById("syncDot");
+ const syncStatusMsg = document.getElementById("syncStatusMsg");
+
+ if (!info) {
+ if (!silent) showToast("Invalid Google Sheet URL", false);
+ return false;
+ }
+
+ syncBtnLabel.textContent = "Syncing...";
+ syncDot.style.background = "#eab308";
+
+ try {
+ let rows;
+ try {
+ rows = await fetchSheetViaJsonp(url);
+ } catch (jsonpErr) {
+ try {
+ const csvText = await fetchSheetTextWithFallback(url);
+ rows = parseCSV(csvText);
+ } catch (fetchErr) {
+ throw jsonpErr;
+ }
+ }
+
+ const syncedPuzzles = buildPuzzlesFromRows(rows);
+ if (syncedPuzzles.length === 0) throw new Error("No valid puzzles found in sheet tab gid=" + info.gid);
+
+ const prevId = getPuzzle() ? getPuzzle().id : null;
+ PUZZLES = syncedPuzzles;
+ try {
+ localStorage.setItem("sb_cached_puzzles_v4", JSON.stringify(PUZZLES));
+ } catch (e) {}
+
+ populatePuzzleDropdown(selectNewest ? null : prevId);
+ loadProgress();
+ refreshAllViews();
+
+ syncBtnLabel.textContent = "Sync";
+ syncDot.style.background = "var(--success)";
+ const totalWords = PUZZLES.reduce((sum, p) => sum + p.words.length, 0);
+ syncStatusMsg.textContent = "Connected! Synced " + PUZZLES.length + " puzzles (" + totalWords + " words) from Google Sheets.";
+ syncStatusMsg.style.color = "var(--success)";
+ if (!silent) showToast("Synced " + PUZZLES.length + " puzzles!", false);
+ return true;
+ } catch (err) {
+ syncBtnLabel.textContent = "Sync";
+ syncDot.style.background = "var(--danger)";
+ const protoHint = (window.location.protocol === "file:")
+ ? " Tip: Open in Safari over HTTPS or a local server rather than Files Quick Look."
+ : "";
+ syncStatusMsg.textContent = "Sync note: " + err.message + protoHint + " (Using cached/offline puzzles).";
+ syncStatusMsg.style.color = "var(--danger)";
+ if (!silent) showToast("Sync failed — tap gear icon for details", false);
+ return false;
+ }
+}
+
+function splitPhoneticAndDefinition(rawText) {
+ const clean = String(rawText || "").trim();
+ const ipaMatch = clean.match(/^(\/[^/]+\/)\s*(.*)$/);
+ if (ipaMatch) {
+ return { ipa: ipaMatch[1], text: ipaMatch[2] };
+ }
+ return { ipa: "", text: clean };
+}
+
+function formatSingleSentence(text) {
+ let s = String(text || "").replace(/\s+/g, " ").trim();
+ if (!s) return "";
+ const firstSentence = s.match(/^[^.!?]+[.!?]/);
+ if (firstSentence) {
+ s = firstSentence[0].trim();
+ } else {
+ s = s.replace(/[,;:]$/, "") + ".";
+ }
+ return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+async function fetchFreeDictionaryEntry(word) {
+ const key = word.toLowerCase();
+ if (liveDictCache[key] || inflightDictLookups.has(key)) return;
+ inflightDictLookups.add(key);
+
+ try {
+ const resp = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(key));
+ if (!resp.ok) {
+ inflightDictLookups.delete(key);
+ return;
+ }
+ const data = await resp.json();
+ if (!Array.isArray(data) || !data[0]) {
+ inflightDictLookups.delete(key);
+ return;
+ }
+
+ const entry = data[0];
+ let ipa = entry.phonetic || "";
+ if (!ipa && Array.isArray(entry.phonetics)) {
+ const pWithText = entry.phonetics.find(p => p && p.text);
+ if (pWithText) ipa = pWithText.text;
+ }
+
+ let pos = "";
+ let def = "";
+ if (Array.isArray(entry.meanings) && entry.meanings[0]) {
+ pos = entry.meanings[0].partOfSpeech || "";
+ if (Array.isArray(entry.meanings[0].definitions) && entry.meanings[0].definitions[0]) {
+ def = formatSingleSentence(entry.meanings[0].definitions[0].definition);
+ }
+ }
+
+ if (def) {
+ liveDictCache[key] = { ipa, pos, def };
+ saveDictCache();
+ if (document.getElementById("panel-meaning").classList.contains("active")) {
+ renderDictionary();
+ }
+ }
+ } catch (e) {
+ // Offline or not found
+ } finally {
+ inflightDictLookups.delete(key);
+ }
+}
+
+function switchPanel(panelName) {
+ document.querySelectorAll(".tab-btn").forEach(btn => {
+ btn.classList.toggle("active", btn.getAttribute("data-tab") === panelName);
+ });
+ document.querySelectorAll(".panel").forEach(panel => {
+ panel.classList.toggle("active", panel.id === "panel-" + panelName);
+ });
+ if (panelName === "meaning") {
+ renderDictionary();
+ }
+}
+
+function resetIdleTimer() {
+ clearTimeout(idleTimer);
+ idleTimer = setTimeout(() => {
+ switchPanel("words");
+ }, IDLE_TIMEOUT_MS);
+}
+
+function getPuzzle() {
+ return PUZZLES[currentPuzzleIdx] || PUZZLES[0];
+}
+
+function isPangram(word, puzzle) {
+ const allLetters = [puzzle.center, ...puzzle.outer];
+ const uniqueInWord = new Set(word.split(""));
+ return allLetters.every(l => uniqueInWord.has(l));
+}
+
+function scoreWord(word, puzzle) {
+ const base = word.length === 4 ? 1 : word.length;
+ return isPangram(word, puzzle) ? base + 7 : base;
+}
+
+function getMaxPoints(puzzle) {
+ return puzzle.words.reduce((sum, item) => sum + scoreWord(item.word, puzzle), 0);
+}
+
+function getCurrentScore() {
+ const puzzle = getPuzzle();
+ let total = 0;
+ foundWords.forEach(w => {
+ total += scoreWord(w, puzzle);
+ });
+ return total;
+}
+
+function getRank(score, maxScore) {
+ const pct = maxScore === 0 ? 0 : (score / maxScore) * 100;
+ if (pct >= 100) return "Master";
+ if (pct >= 70) return "Genius";
+ if (pct >= 50) return "Amazing";
+ if (pct >= 40) return "Great";
+ if (pct >= 25) return "Nice";
+ if (pct >= 15) return "Solid";
+ if (pct >= 8) return "Good";
+ if (pct >= 2) return "Moving Up";
+ return "Beginner";
+}
+
+function getHeatmapStyle(score, maxScore) {
+ const pct = maxScore === 0 ? 0 : (score / maxScore) * 100;
+ // 5-stage heatmap: Red -> Orange -> Yellow -> Light Green -> Strong Green (after Genius >= 70%)
+ if (pct >= 70) {
+ return { bg: "#16a34a", fg: "#ffffff" }; // Strong Green (Genius & Master)
+ }
+ if (pct >= 45) {
+ return { bg: "#86efac", fg: "#14532d" }; // Light Green
+ }
+ if (pct >= 25) {
+ return { bg: "#facc15", fg: "#1a1a1a" }; // Yellow
+ }
+ if (pct >= 10) {
+ return { bg: "#f97316", fg: "#ffffff" }; // Orange
+ }
+ return { bg: "#dc2626", fg: "#ffffff" }; // Red at the beginning
+}
+
+function saveProgress() {
+ const puzzle = getPuzzle();
+ const data = JSON.stringify([...foundWords]);
+ memoryFallback[puzzle.id] = data;
+ try {
+ localStorage.setItem("sb_found_" + puzzle.id, data);
+ } catch (e) {}
+}
+
+function loadProgress() {
+ const puzzle = getPuzzle();
+ let raw = memoryFallback[puzzle.id] || null;
+ try {
+ const stored = localStorage.getItem("sb_found_" + puzzle.id);
+ if (stored) raw = stored;
+ } catch (e) {}
+ const validWordSet = new Set(puzzle.words.map(w => w.word));
+ const parsed = raw ? JSON.parse(raw) : [];
+ foundWords = new Set(parsed.filter(w => validWordSet.has(w)));
+ outerOrder = [...puzzle.outer];
+ currentInput = "";
+}
+
+function showToast(msg, pangram) {
+ const el = document.getElementById("toastMsg");
+ el.textContent = msg;
+ el.className = pangram ? "show pangram" : "show";
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => {
+ el.className = "";
+ }, 1800);
+}
+
+function renderInput() {
+ const puzzle = getPuzzle();
+ const validSet = new Set([puzzle.center, ...puzzle.outer]);
+ const container = document.getElementById("inputDisplay");
+ container.innerHTML = "";
+
+ for (const ch of currentInput.toLowerCase()) {
+ const span = document.createElement("span");
+ span.textContent = ch.toUpperCase();
+ if (ch === puzzle.center) {
+ span.className = "center-char";
+ } else if (!validSet.has(ch)) {
+ span.className = "invalid-char";
+ }
+ container.appendChild(span);
+ }
+
+ const puzzleMax = getMaxPoints(puzzle);
+ const puzzleScore = getCurrentScore();
+ const isMaster = puzzleMax > 0 && puzzleScore >= puzzleMax;
+
+ if (isMaster) {
+ const mortar = document.createElement("span");
+ mortar.className = "master-mortarboard";
+ mortar.title = "Master — Puzzle Completed!";
+ mortar.innerHTML = '<svg viewBox="0 0 64 52" aria-label="Master Graduation Cap"><polygon points="32,4 62,17 32,30 2,17"></polygon><path d="M15,24.5 L15,37.5 C25,33.5 39,33.5 49,37.5 L49,24.5 L32,32 Z"></path><rect x="7.5" y="18.5" width="2.4" height="14"></rect><circle cx="8.7" cy="33.5" r="2.6"></circle><path d="M6.7,35.5 L10.7,35.5 L11.7,47.5 Q8.7,46 5.7,47.5 Z"></path></svg>';
+ container.appendChild(mortar);
+ } else {
+ const cursor = document.createElement("span");
+ cursor.className = "cursor";
+ container.appendChild(cursor);
+ }
+}
+
+function renderHive() {
+ const puzzle = getPuzzle();
+ document.getElementById("letter-center").textContent = puzzle.center.toUpperCase();
+ outerOrder.forEach((ch, idx) => {
+ const el = document.getElementById("letter-" + idx);
+ if (el) el.textContent = ch.toUpperCase();
+ });
+}
+
+function renderScoreAndFound() {
+ const puzzle = getPuzzle();
+ const score = getCurrentScore();
+ const maxScore = getMaxPoints(puzzle);
+ const pct = maxScore === 0 ? 0 : Math.min(100, (score / maxScore) * 100);
+
+ document.getElementById("scoreVal").textContent = score;
+ const scorePill = document.getElementById("scorePill");
+ if (scorePill) {
+ const heat = getHeatmapStyle(score, maxScore);
+ scorePill.style.backgroundColor = heat.bg;
+ scorePill.style.color = heat.fg;
+ }
+ document.getElementById("rankName").textContent = getRank(score, maxScore);
+ document.getElementById("progressFill").style.width = pct + "%";
+ renderInput();
+
+ const count = foundWords.size;
+ document.getElementById("foundCount").textContent =
+ "You have found " + count + " of " + puzzle.words.length + " words";
+
+ const listEl = document.getElementById("foundList");
+ listEl.innerHTML = "";
+
+ if (count === 0) {
+ listEl.innerHTML = "<div class='empty-words'>Tap letters on the left to start finding words.</div>";
+ return;
+ }
+
+ const sorted = [...foundWords].sort((a, b) => a.localeCompare(b));
+ sorted.forEach(w => {
+ const chip = document.createElement("div");
+ chip.className = isPangram(w, puzzle) ? "word-chip pangram" : "word-chip";
+ chip.textContent = w;
+ listEl.appendChild(chip);
+ });
+}
+
+function renderDictionary() {
+ const puzzle = getPuzzle();
+ const count = foundWords.size;
+ document.getElementById("dictCount").textContent =
+ "Meaning (" + count + " of " + puzzle.words.length + " unlocked)";
+
+ const listEl = document.getElementById("dictionaryList");
+ listEl.innerHTML = "";
+
+ if (count === 0) {
+ listEl.innerHTML = "<div class='empty-words'>Find words in the puzzle to unlock their phonetic pronunciations and definitions here in alphabetical order.</div>";
+ return;
+ }
+
+ const wordMap = new Map(puzzle.words.map(item => [item.word, item]));
+ const sorted = [...foundWords].sort((a, b) => a.localeCompare(b));
+
+ sorted.forEach(w => {
+ const item = wordMap.get(w) || { word: w, simple: "", definition: "" };
+ const cached = liveDictCache[w];
+
+ let ipa = "";
+ let pos = "";
+ let defText = "";
+
+ if (item.definition) {
+ const parsed = splitPhoneticAndDefinition(item.definition);
+ ipa = parsed.ipa;
+ defText = formatSingleSentence(parsed.text);
+ } else if (cached && cached.def) {
+ ipa = cached.ipa || "";
+ pos = cached.pos || "";
+ defText = cached.def;
+ } else {
+ defText = formatSingleSentence(item.simple || "Definition loading...");
+ fetchFreeDictionaryEntry(w);
+ }
+
+ const row = document.createElement("div");
+ row.className = isPangram(w, puzzle) ? "dict-entry pangram" : "dict-entry";
+
+ const wordRow = document.createElement("div");
+ wordRow.className = "dict-word-row";
+
+ const wordSpan = document.createElement("span");
+ wordSpan.className = "dict-word";
+ wordSpan.textContent = w;
+ wordRow.appendChild(wordSpan);
+
+ if (ipa) {
+ const ipaSpan = document.createElement("span");
+ ipaSpan.className = "dict-ipa";
+ ipaSpan.textContent = ipa;
+ wordRow.appendChild(ipaSpan);
+ }
+
+ if (pos) {
+ const posSpan = document.createElement("span");
+ posSpan.className = "dict-pos";
+ posSpan.textContent = "(" + pos + ")";
+ wordRow.appendChild(posSpan);
+ }
+
+ const defDiv = document.createElement("div");
+ defDiv.className = "dict-def";
+ defDiv.textContent = defText;
+
+ row.appendChild(wordRow);
+ row.appendChild(defDiv);
+ listEl.appendChild(row);
+ });
+}
+
+function renderHintGrid() {
+ const puzzle = getPuzzle();
+ const remainingOnly = document.getElementById("toggleRemainingOnly").checked;
+ const activeWords = remainingOnly
+ ? puzzle.words.filter(item => !foundWords.has(item.word))
+ : puzzle.words;
+
+ const lettersBanner = document.getElementById("gridLetters");
+ const sortedOuter = [...puzzle.outer].sort().map(l => l.toUpperCase()).join(" ");
+ lettersBanner.innerHTML = "<span class='center-badge'>" + puzzle.center.toUpperCase() + "</span> " + sortedOuter;
+
+ const totalWords = puzzle.words.length;
+ const maxPts = getMaxPoints(puzzle);
+ const pangrams = puzzle.words.filter(item => isPangram(item.word, puzzle));
+ const perfectPangrams = pangrams.filter(item => item.word.length === 7);
+ const allLetters = [puzzle.center, ...puzzle.outer].sort();
+ const startingLetters = new Set(puzzle.words.map(item => item.word[0]));
+ const isBingo = allLetters.every(l => startingLetters.has(l));
+
+ document.getElementById("gridStats").textContent =
+ "WORDS: " + activeWords.length + "/" + totalWords + ", POINTS: " + maxPts + ", PANGRAMS: " + pangrams.length + " (" + perfectPangrams.length + " Perfect)" + (isBingo ? ", BINGO" : "");
+
+ const allLengths = [...new Set(puzzle.words.map(item => item.word.length))].sort((a, b) => a - b);
+
+ let html = "<table class='hint-table'><thead><tr><th></th>";
+ allLengths.forEach(len => {
+ html += "<th>" + len + "</th>";
+ });
+ html += "<th>&Sigma;</th></tr></thead><tbody>";
+
+ const colTotals = {};
+ allLengths.forEach(len => colTotals[len] = 0);
+ let grandTotal = 0;
+
+ allLetters.forEach(letter => {
+ const totalForLetterAll = puzzle.words.filter(i => i.word[0] === letter).length;
+ if (totalForLetterAll === 0) return;
+
+ let rowTotal = 0;
+ html += "<tr><td>" + letter + "</td>";
+
+ allLengths.forEach(len => {
+ const totalCell = puzzle.words.filter(i => i.word[0] === letter && i.word.length === len).length;
+ const remCell = activeWords.filter(i => i.word[0] === letter && i.word.length === len).length;
+
+ rowTotal += remCell;
+ colTotals[len] += remCell;
+ grandTotal += remCell;
+
+ if (totalCell === 0) {
+ html += "<td>-</td>";
+ } else if (remCell === 0 && remainingOnly) {
+ html += "<td class='done-mark'>&check;</td>";
+ } else {
+ html += "<td>" + remCell + "</td>";
+ }
+ });
+
+ html += "<td><strong>" + (rowTotal === 0 && remainingOnly ? "&check;" : rowTotal) + "</strong></td></tr>";
+ });
+
+ html += "<tr><td>&Sigma;</td>";
+ allLengths.forEach(len => {
+ html += "<td>" + colTotals[len] + "</td>";
+ });
+ html += "<td>" + grandTotal + "</td></tr></tbody></table>";
+
+ document.getElementById("matrixContainer").innerHTML = html;
+
+ const prefixTotals = {};
+ const prefixRemaining = {};
+
+ puzzle.words.forEach(item => {
+ const prefix = item.word.slice(0, 2);
+ prefixTotals[prefix] = (prefixTotals[prefix] || 0) + 1;
+ if (!foundWords.has(item.word)) {
+ prefixRemaining[prefix] = (prefixRemaining[prefix] || 0) + 1;
+ }
+ });
+
+ const sortedPrefixes = Object.keys(prefixTotals).sort();
+ const tlContainer = document.getElementById("twoLetterContainer");
+ tlContainer.innerHTML = "";
+
+ sortedPrefixes.forEach(pref => {
+ const rem = prefixRemaining[pref] || 0;
+ const tot = prefixTotals[pref];
+ const badge = document.createElement("div");
+ badge.className = rem === 0 ? "tl-badge complete" : "tl-badge";
+ if (rem === 0 && remainingOnly) {
+ badge.innerHTML = pref + " &check;";
+ } else {
+ badge.textContent = remainingOnly ? (pref + "-" + rem) : (pref + "-" + tot);
+ }
+ tlContainer.appendChild(badge);
+ });
+}
+
+function renderClues(mode) {
+ const puzzle = getPuzzle();
+ const totalCount = puzzle.words.length;
+ const foundCount = foundWords.size;
+
+ const badgeId = mode === "simple" ? "simpleRemainingBadge" : "crypticRemainingBadge";
+ const containerId = mode === "simple" ? "simpleCluesContainer" : "crypticCluesContainer";
+
+ document.getElementById(badgeId).textContent = foundCount + " of " + totalCount + " found";
+ const container = document.getElementById(containerId);
+
+ const groups = {};
+ puzzle.words.forEach(item => {
+ const pref = item.word.slice(0, 2).toUpperCase();
+ if (!groups[pref]) groups[pref] = [];
+ groups[pref].push(item);
+ });
+
+ const sortedPrefs = Object.keys(groups).sort();
+ let html = "";
+
+ sortedPrefs.forEach(pref => {
+ const items = groups[pref];
+ const remInGroup = items.filter(i => !foundWords.has(i.word)).length;
+ const allDone = remInGroup === 0;
+
+ html += "<div class='clue-group'>" +
+ "<div class='clue-prefix " + (allDone ? "all-found" : "") + "'>" +
+ "<span>" + pref + "</span>" +
+ "<span style='font-size:0.84rem; color:" + (allDone ? "var(--success)" : "var(--muted)") + ";'>" +
+ (allDone ? "Complete &check;" : (remInGroup + "/" + items.length + " left")) +
+ "</span>" +
+ "</div>";
+
+ items.forEach(item => {
+ const isFound = foundWords.has(item.word);
+ const len = item.word.length;
+ const pangram = isPangram(item.word, puzzle);
+ const clueText = mode === "simple" ? item.simple : item.cryptic;
+
+ html += "<div class='clue-item " + (isFound ? "found" : "") + "'>" +
+ "<span class='clue-len " + (pangram ? "pangram-tag" : "") + "'>(" + len + ")" + (pangram ? " &#128142;" : "") + "</span>" +
+ "<span class='clue-text'>" + (isFound ? ("<strong>" + item.word.toUpperCase() + "</strong> &mdash; ") : "") + clueText + "</span>" +
+ (isFound ? "<span class='found-tick' title='Found'>&check;</span>" : "") +
+ "</div>";
+ });
+
+ html += "</div>";
+ });
+
+ container.innerHTML = html;
+}
+
+function refreshAllViews() {
+ renderInput();
+ renderHive();
+ renderScoreAndFound();
+ renderDictionary();
+ renderHintGrid();
+ renderClues("simple");
+ renderClues("cryptic");
+}
+
+function addLetter(ch) {
+ if (!ch || currentInput.length >= 18) return;
+ currentInput += ch.toLowerCase();
+ renderInput();
+}
+
+function deleteLetter() {
+ currentInput = currentInput.slice(0, -1);
+ renderInput();
+}
+
+function shuffleOuter() {
+ for (let i = outerOrder.length - 1; i > 0; i--) {
+ const j = Math.floor(Math.random() * (i + 1));
+ const temp = outerOrder[i];
+ outerOrder[i] = outerOrder[j];
+ outerOrder[j] = temp;
+ }
+ renderHive();
+}
+
+function submitWord() {
+ const puzzle = getPuzzle();
+ const guess = currentInput.toLowerCase().trim();
+ currentInput = "";
+ renderInput();
+
+ if (!guess) return;
+
+ if (guess.length < 4) {
+ showToast("Too short", false);
+ return;
+ }
+
+ const validLetters = new Set([puzzle.center, ...puzzle.outer]);
+ for (const ch of guess) {
+ if (!validLetters.has(ch)) {
+ showToast("Not a Word", false);
+ return;
+ }
+ }
+
+ if (!guess.includes(puzzle.center)) {
+ showToast("Missing center letter", false);
+ return;
+ }
+
+ if (foundWords.has(guess)) {
+ showToast("Already found", false);
+ return;
+ }
+
+ const match = puzzle.words.find(item => item.word === guess);
+ if (!match) {
+ showToast("Not in word list", false);
+ return;
+ }
+
+ foundWords.add(guess);
+ saveProgress();
+ if (!match.definition) {
+ fetchFreeDictionaryEntry(guess);
+ }
+ const pts = scoreWord(guess, puzzle);
+ const pangram = isPangram(guess, puzzle);
+ showToast(pangram ? ("Pangram! +" + pts) : ("Awesome! +" + pts), pangram);
+ refreshAllViews();
+}
+
+function bindTapAction(el, handler) {
+ if (!el) return;
+ el.addEventListener("click", (e) => {
+ if (e.detail === 0 && e.pointerType === "") return;
+ handler(e);
+ });
+}
+
+function init() {
+ try {
+ const cached = localStorage.getItem("sb_cached_puzzles_v4");
+ if (cached) {
+ const parsed = JSON.parse(cached);
+ if (Array.isArray(parsed) && parsed.length > 0) {
+ PUZZLES = parsed;
+ }
+ }
+ } catch (e) {}
+
+ populatePuzzleDropdown();
+
+ const select = document.getElementById("puzzleSelect");
+ select.addEventListener("change", (e) => {
+ currentPuzzleIdx = parseInt(e.target.value, 10);
+ loadProgress();
+ switchPanel("words");
+ refreshAllViews();
+ });
+
+ document.getElementById("syncBtn").addEventListener("click", () => {
+ syncFromGoogleSheets(false);
+ });
+
+ const sheetModal = document.getElementById("sheetModal");
+ const sheetUrlInput = document.getElementById("sheetUrlInput");
+
+ document.getElementById("sheetSettingsBtn").addEventListener("click", () => {
+ sheetUrlInput.value = getSheetUrl();
+ sheetModal.classList.add("open");
+ });
+
+ document.getElementById("btnCloseModal").addEventListener("click", () => {
+ sheetModal.classList.remove("open");
+ });
+
+ sheetModal.addEventListener("click", (e) => {
+ if (e.target === sheetModal) sheetModal.classList.remove("open");
+ });
+
+ document.getElementById("btnSaveAndSync").addEventListener("click", async () => {
+ const val = sheetUrlInput.value.trim();
+ if (val) {
+ try {
+ localStorage.setItem("sb_sheet_url", val);
+ } catch (e) {}
+ }
+ const ok = await syncFromGoogleSheets(false);
+ if (ok) sheetModal.classList.remove("open");
+ });
+
+ document.querySelectorAll(".tab-btn").forEach(btn => {
+ bindTapAction(btn, () => {
+ switchPanel(btn.getAttribute("data-tab"));
+ resetIdleTimer();
+ });
+ });
+
+ bindTapAction(document.getElementById("hex-center"), () => {
+ addLetter(getPuzzle().center);
+ resetIdleTimer();
+ });
+
+ document.querySelectorAll("[data-outer]").forEach(el => {
+ bindTapAction(el, () => {
+ const idx = parseInt(el.getAttribute("data-outer"), 10);
+ addLetter(outerOrder[idx]);
+ resetIdleTimer();
+ });
+ });
+
+ bindTapAction(document.getElementById("btnDelete"), () => {
+ deleteLetter();
+ resetIdleTimer();
+ });
+
+ bindTapAction(document.getElementById("btnShuffle"), () => {
+ shuffleOuter();
+ resetIdleTimer();
+ });
+
+ bindTapAction(document.getElementById("btnEnter"), () => {
+ submitWord();
+ resetIdleTimer();
+ });
+
+ document.getElementById("btnReset").addEventListener("click", () => {
+ if (confirm("Clear all found words for this puzzle?")) {
+ foundWords.clear();
+ saveProgress();
+ refreshAllViews();
+ }
+ });
+
+ document.getElementById("toggleRemainingOnly").addEventListener("change", renderHintGrid);
+
+ document.addEventListener("keydown", (e) => {
+ if (sheetModal.classList.contains("open")) return;
+ if (e.metaKey || e.ctrlKey || e.altKey) return;
+ if (e.key === "Backspace") {
+ e.preventDefault();
+ deleteLetter();
+ } else if (e.key === "Enter") {
+ e.preventDefault();
+ submitWord();
+ } else if (e.key === " ") {
+ e.preventDefault();
+ shuffleOuter();
+ } else if (/^[a-zA-Z]$/.test(e.key)) {
+ addLetter(e.key);
+ }
+ });
+
+ ["pointerdown", "keydown", "scroll", "touchstart"].forEach(evt => {
+ document.addEventListener(evt, resetIdleTimer, { passive: true });
+ });
+
+ let hiddenAt = null;
+ document.addEventListener("visibilitychange", () => {
+ if (document.hidden) {
+ hiddenAt = Date.now();
+ } else if (hiddenAt && (Date.now() - hiddenAt >= IDLE_TIMEOUT_MS)) {
+ switchPanel("words");
+ resetIdleTimer();
+ }
+ });
+
+ loadProgress();
+ switchPanel("words");
+ refreshAllViews();
+ resetIdleTimer();
+
+ syncFromGoogleSheets(false, true);
+}
+
+if (document.readyState === "loading") {
+ document.addEventListener("DOMContentLoaded", init);
+} else {
+ init();
+}
+</script>
+</body>
+</html>
+Page 1 of 2
