@@ -14,11 +14,11 @@
     --border: #e2e2e2;
     --text: #1a1a1a;
     --muted: #6e6e6e;
-    --green: #58b85c;
-    --green-dark: #16a34a;
-    --green-tint: #dcfce7;
+    --green: #00b050;
+    --green-dark: #00b050;
+    --green-tint: #e6f7ed;
     --tile-gray: #d6d6d6;
-    --success: #16a34a;
+    --success: #00b050;
     --danger: #dc2626;
   }
 
@@ -73,6 +73,17 @@
     font-weight: 800;
     margin: 0;
     letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-mortar-icon {
+    width: 1.55em;
+    height: 1.1em;
+    display: inline-block;
+    flex-shrink: 0;
+    color: var(--green);
   }
 
   .header-actions {
@@ -82,7 +93,25 @@
     flex-wrap: wrap;
   }
 
-  .puzzle-select {
+  .puzzle-select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .puzzle-select-native {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+  }
+
+  .puzzle-select-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     padding: 6px 12px;
     border-radius: 8px;
     border: 1px solid var(--border);
@@ -91,7 +120,83 @@
     font-weight: 600;
     color: var(--text);
     cursor: pointer;
-    max-width: 280px;
+    max-width: 300px;
+    min-width: 190px;
+    text-align: left;
+    transition: background 0.15s ease;
+  }
+
+  .puzzle-select-btn:hover {
+    background: #ececec;
+  }
+
+  .puzzle-select-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .puzzle-select-caret {
+    font-size: 0.72rem;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .puzzle-select-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    min-width: 260px;
+    max-width: 340px;
+    max-height: 320px;
+    overflow-y: auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 90;
+    padding: 4px;
+  }
+
+  .puzzle-select-menu.open {
+    display: block;
+  }
+
+  .puzzle-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    padding: 7px 10px;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .puzzle-option:hover {
+    background: var(--surface);
+  }
+
+  .puzzle-option.selected {
+    background: var(--green-tint);
+    color: var(--text);
+  }
+
+  .select-mortar-icon {
+    width: 18px;
+    height: 13px;
+    display: inline-block;
+    flex-shrink: 0;
+    color: var(--green);
   }
 
   .sync-btn {
@@ -328,18 +433,17 @@
   }
 
   .master-mortarboard svg {
-    width: 68px;
-    height: 68px;
+    width: 34px;
+    height: 24px;
     display: block;
-    fill: currentColor;
   }
 
   .master-completed-label {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--green-dark);
+    color: var(--green);
   }
 
   @media print {
@@ -504,7 +608,7 @@
   }
 
   .dict-entry.pangram {
-    background: #f0fdf4;
+    background: #e6f7ed;
     border-color: var(--green-dark);
   }
 
@@ -640,8 +744,8 @@
 
   .tl-badge.complete {
     color: var(--success);
-    background: #f0fdf4;
-    border-color: #bbf7d0;
+    background: #e6f7ed;
+    border-color: #99dfba;
     text-decoration: line-through;
     opacity: 0.75;
   }
@@ -819,10 +923,17 @@
 <header>
   <div class="header-top">
     <div class="brand">
-      <h1>SpellMaster 18</h1>
+      <h1><span class="brand-mortar-icon"><svg viewBox="0 0 150 96" aria-hidden="true"><polygon fill="#00b050" points="75,6 144,36 75,66 6,36"/><path fill="#00b050" d="M31,51 L31,73 C51,89 99,89 119,73 L119,51 L75,70 Z"/><rect fill="#00b050" x="15.5" y="39" width="5.5" height="31" rx="2.75"/></svg></span><span>SpellMaster 18</span></h1>
     </div>
     <div class="header-actions">
-      <select id="puzzleSelect" class="puzzle-select" aria-label="Select Puzzle"></select>
+      <div class="puzzle-select-wrap" id="puzzleSelectWrap">
+        <select id="puzzleSelect" class="puzzle-select-native" aria-label="Select Puzzle"></select>
+        <button type="button" id="puzzleSelectBtn" class="puzzle-select-btn" aria-haspopup="listbox" aria-expanded="false">
+          <span class="puzzle-select-label" id="puzzleSelectLabel">Loading...</span>
+          <span class="puzzle-select-caret">&#9662;</span>
+        </button>
+        <div id="puzzleSelectMenu" class="puzzle-select-menu" role="listbox"></div>
+      </div>
       <button id="syncBtn" class="sync-btn" title="Sync puzzles from Google Sheets">
         <span class="sync-dot" id="syncDot"></span>
         <span id="syncBtnLabel">Sync</span>
@@ -1293,16 +1404,30 @@ function isPuzzleCompleted(puzzle) {
   return score >= maxPts;
 }
 
+const MORTAR_SVG = '<svg viewBox="0 0 150 96" aria-hidden="true"><polygon fill="#00b050" points="75,6 144,36 75,66 6,36"/><path fill="#00b050" d="M31,51 L31,73 C51,89 99,89 119,73 L119,51 L75,70 Z"/><rect fill="#00b050" x="15.5" y="39" width="5.5" height="31" rx="2.75"/></svg>';
+
+function updateCustomDropdownDisplay() {
+  const labelEl = document.getElementById("puzzleSelectLabel");
+  const menuEl = document.getElementById("puzzleSelectMenu");
+  const currentP = PUZZLES[currentPuzzleIdx];
+  if (labelEl && currentP) {
+    const done = isPuzzleCompleted(currentP);
+    labelEl.innerHTML = (done ? '<span class="select-mortar-icon" title="Completed">' + MORTAR_SVG + '</span>' : '') +
+      '<span style="overflow:hidden;text-overflow:ellipsis;">' + currentP.title + '</span>';
+  }
+  if (menuEl) {
+    menuEl.querySelectorAll(".puzzle-option").forEach(btn => {
+      const idx = parseInt(btn.getAttribute("data-idx"), 10);
+      btn.classList.toggle("selected", idx === currentPuzzleIdx);
+    });
+  }
+}
+
 function populatePuzzleDropdown(preserveId = null) {
   const select = document.getElementById("puzzleSelect");
+  const menuEl = document.getElementById("puzzleSelectMenu");
   select.innerHTML = "";
-  for (let idx = PUZZLES.length - 1; idx >= 0; idx--) {
-    const p = PUZZLES[idx];
-    const opt = document.createElement("option");
-    opt.value = idx;
-    opt.textContent = isPuzzleCompleted(p) ? ("\u{1F393} " + p.title) : p.title;
-    select.appendChild(opt);
-  }
+  if (menuEl) menuEl.innerHTML = "";
 
   let targetIdx = PUZZLES.length > 0 ? PUZZLES.length - 1 : 0;
   if (preserveId) {
@@ -1310,7 +1435,41 @@ function populatePuzzleDropdown(preserveId = null) {
     if (foundIdx !== -1) targetIdx = foundIdx;
   }
   currentPuzzleIdx = targetIdx;
+
+  for (let idx = PUZZLES.length - 1; idx >= 0; idx--) {
+    const p = PUZZLES[idx];
+    const done = isPuzzleCompleted(p);
+
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = p.title;
+    select.appendChild(opt);
+
+    if (menuEl) {
+      const itemBtn = document.createElement("button");
+      itemBtn.type = "button";
+      itemBtn.className = "puzzle-option" + (idx === currentPuzzleIdx ? " selected" : "");
+      itemBtn.setAttribute("role", "option");
+      itemBtn.setAttribute("data-idx", String(idx));
+      itemBtn.innerHTML = (done ? '<span class="select-mortar-icon" title="Completed">' + MORTAR_SVG + '</span>' : '') +
+        '<span>' + p.title + '</span>';
+      itemBtn.addEventListener("click", () => {
+        currentPuzzleIdx = idx;
+        select.value = String(idx);
+        menuEl.classList.remove("open");
+        const btn = document.getElementById("puzzleSelectBtn");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+        loadProgress();
+        switchPanel("words");
+        refreshAllViews();
+        updateCustomDropdownDisplay();
+      });
+      menuEl.appendChild(itemBtn);
+    }
+  }
+
   select.value = String(targetIdx);
+  updateCustomDropdownDisplay();
 }
 
 function fetchSheetViaJsonp(url) {
@@ -1595,7 +1754,7 @@ function getHeatmapStyle(score, maxScore) {
   const pct = maxScore === 0 ? 0 : (score / maxScore) * 100;
   // 5-stage heatmap: Red -> Orange -> Yellow -> Light Green -> Strong Green (after Genius >= 70%)
   if (pct >= 70) {
-    return { bg: "#16a34a", fg: "#ffffff" }; // Strong Green (Genius & Master)
+    return { bg: "#00b050", fg: "#ffffff" }; // Strong Green (Genius & Master)
   }
   if (pct >= 45) {
     return { bg: "#86efac", fg: "#14532d" }; // Light Green
@@ -1668,7 +1827,7 @@ function renderInput() {
     const mortar = document.createElement("span");
     mortar.className = "master-mortarboard";
     mortar.title = "Master — Puzzle Completed!";
-    mortar.innerHTML = '<svg viewBox="0 0 64 52" aria-label="Master Graduation Cap"><polygon points="32,4 62,17 32,30 2,17"></polygon><path d="M15,24.5 L15,37.5 C25,33.5 39,33.5 49,37.5 L49,24.5 L32,32 Z"></path><rect x="7.5" y="18.5" width="2.4" height="14"></rect><circle cx="8.7" cy="33.5" r="2.6"></circle><path d="M6.7,35.5 L10.7,35.5 L11.7,47.5 Q8.7,46 5.7,47.5 Z"></path></svg><span class="master-completed-label">completed</span>';
+    mortar.innerHTML = MORTAR_SVG + '<span class="master-completed-label">completed</span>';
     container.appendChild(mortar);
   } else {
     const cursor = document.createElement("span");
@@ -2052,11 +2211,29 @@ function init() {
   populatePuzzleDropdown();
 
   const select = document.getElementById("puzzleSelect");
+  const selectWrap = document.getElementById("puzzleSelectWrap");
+  const selectBtn = document.getElementById("puzzleSelectBtn");
+  const selectMenu = document.getElementById("puzzleSelectMenu");
+
+  selectBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = selectMenu.classList.toggle("open");
+    selectBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (selectWrap && !selectWrap.contains(e.target)) {
+      selectMenu.classList.remove("open");
+      selectBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
   select.addEventListener("change", (e) => {
     currentPuzzleIdx = parseInt(e.target.value, 10);
     loadProgress();
     switchPanel("words");
     refreshAllViews();
+    updateCustomDropdownDisplay();
   });
 
   document.getElementById("syncBtn").addEventListener("click", () => {
